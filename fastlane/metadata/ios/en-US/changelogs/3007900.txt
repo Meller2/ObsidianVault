@@ -1,1 +1,0 @@
-- Fixes issue that could crash the app on iOS 27+

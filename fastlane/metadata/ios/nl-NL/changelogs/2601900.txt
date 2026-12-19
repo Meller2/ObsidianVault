@@ -1,1 +1,0 @@
-- Probleem verholpen waarbij app problemen kon geven na vault upgrade

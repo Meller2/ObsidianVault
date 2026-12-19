@@ -1,3 +1,0 @@
-- Add popout buttons to login and index pages
-- Fix bug where logging in did not always redirect to the credentials screen properly
-- Add vault upgrade mechanism

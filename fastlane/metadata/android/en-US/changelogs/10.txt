@@ -1,3 +1,0 @@
-- Add identity generator settings
-- Add vault upgrade mechanism
-- Tweak UI margins
