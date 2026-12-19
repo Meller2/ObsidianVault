@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Vault Anda belum diperbarui. Silakan sinkronkan vault Anda, lalu coba lagi."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Pengaturan lanjutan",
       "customProxyHeaders": "Header proxy khusus",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Gagal mengambil, buka aplikasi",
     "autofillNoMatchFound": "Tidak ada kecocokan ditemukan",
     "autofillOpenApp": "Buka aplikasi",
-    "autofillServiceDescription": "Pengisian otomatis AliasVault",
+    "autofillServiceDescription": "Pengisian otomatis Obsidian Vault",
     "autofillTrustApp": "Trust {{app}}",
     "autofillTrustAppMessage": "This app is asking for your {{domain}} login. Once trusted, it can request passwords and passkeys for any website until you remove it in the Autofill settings.",
     "autofillTrustAppTitle": "Trust this app?",

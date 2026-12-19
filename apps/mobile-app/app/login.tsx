@@ -62,6 +62,7 @@ export default function LoginScreen() : React.ReactNode {
   const [error, setError] = useState<string | null>(null);
   const [twoFactorRequired, setTwoFactorRequired] = useState(false);
   const [twoFactorCode, setTwoFactorCode] = useState('');
+  const [showServerLogin, setShowServerLogin] = useState(false);
   const [initiateLoginResponse, setInitiateLoginResponse] = useState<LoginResponse | null>(null);
   const [loginCredentials, setLoginCredentials] = useState<PreparedCredentials | null>(null);
   const [loginStatus, setLoginStatus] = useState<string | null>(null);
@@ -670,20 +671,28 @@ export default function LoginScreen() : React.ReactNode {
               transform: [{ translateY: formTranslateY }],
             }}>
               <View style={styles.headerContainer}>
-                <Text style={styles.headerTitle}>{t('auth.login')}</Text>
-                <View style={styles.headerSubtitleContainer}>
-                  <Text style={styles.headerSubtitle}>
-                    {t('auth.connectingTo')}{' '}
-                  </Text>
-                  <RobustPressable
-                    onPress={() => router.push('/server-settings')}
-                    testID="server-url-link-button"
-                  >
-                    <Text style={styles.clickableLink} testID="server-url-link"                    >
-                      {getDisplayUrl()}
+                <Text style={styles.headerTitle}>
+                  {showServerLogin || twoFactorRequired ? t('auth.login') : 'Твой личный сейф паролей'}
+                </Text>
+                {showServerLogin || twoFactorRequired ? (
+                  <View style={styles.headerSubtitleContainer}>
+                    <Text style={styles.headerSubtitle}>
+                      {t('auth.connectingTo')}{' '}
                     </Text>
-                  </RobustPressable>
-                </View>
+                    <RobustPressable
+                      onPress={() => router.push('/server-settings')}
+                      testID="server-url-link-button"
+                    >
+                      <Text style={styles.clickableLink} testID="server-url-link">
+                        {getDisplayUrl()}
+                      </Text>
+                    </RobustPressable>
+                  </View>
+                ) : (
+                  <Text style={styles.headerSubtitle}>
+                    Пароли шифруются прямо на телефоне и хранятся на твоём Google Диске — без сторонних серверов.
+                  </Text>
+                )}
               </View>
 
               {error && (
@@ -746,14 +755,29 @@ export default function LoginScreen() : React.ReactNode {
                     {t('auth.authCodeNote')}
                   </Text>
                 </View>
-              ) : (
+              ) : !showServerLogin ? (
                 <View style={styles.formContainer}>
                   <RobustPressable
                     style={[styles.button, styles.primaryButton]}
                     onPress={() => router.push('/gdrive-connect')}
                     testID="gdrive-connect-button"
                   >
-                    <Text style={styles.buttonText}>Подключить Google Диск</Text>
+                    <Text style={styles.buttonText}>Войти через Google Диск</Text>
+                  </RobustPressable>
+                  <View style={styles.createNewVaultContainer}>
+                    <RobustPressable onPress={() => setShowServerLogin(true)} testID="show-server-login-button">
+                      <Text style={styles.textMuted}>Подключить свой сервер</Text>
+                    </RobustPressable>
+                  </View>
+                </View>
+              ) : (
+                <View style={styles.formContainer}>
+                  <RobustPressable
+                    style={[styles.button, styles.secondaryButton]}
+                    onPress={() => setShowServerLogin(false)}
+                    testID="back-to-gdrive-button"
+                  >
+                    <Text style={styles.buttonText}>Назад к Google Диску</Text>
                   </RobustPressable>
                   <Text style={styles.label}>{t('auth.username')}</Text>
                   <View style={styles.inputContainer}>

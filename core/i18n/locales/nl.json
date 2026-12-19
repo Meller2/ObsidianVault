@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Je vault is niet up-to-date. Synchroniseer je vault en probeer het opnieuw."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Geavanceerde instellingen",
       "customProxyHeaders": "Aangepaste proxy headers",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Ophalen mislukt, open app",
     "autofillNoMatchFound": "Geen resultaten gevonden",
     "autofillOpenApp": "Open de app",
-    "autofillServiceDescription": "AliasVault AutoFill",
+    "autofillServiceDescription": "Obsidian Vault AutoFill",
     "autofillTrustApp": "{{app}} vertrouwen",
     "autofillTrustAppMessage": "Deze app vraagt om jouw logingegevens voor {{domain}}. Als je deze app vertrouwd, kan het voor elke website wachtwoorden en passkeys opvragen totdat je deze verwijdert in de Autofill instellingen.",
     "autofillTrustAppTitle": "Deze app vertrouwen?",

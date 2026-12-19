@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "A széfje nem friss. Kérem, szinkronizálja széfjét és próbálja újra."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Haladó beállítások",
       "customProxyHeaders": "Egyedi proxy header-ök",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Sikertelen kinyerés, app megnyitása",
     "autofillNoMatchFound": "Nincs találat",
     "autofillOpenApp": "App megnyitása",
-    "autofillServiceDescription": "AliasVault kitöltés",
+    "autofillServiceDescription": "Obsidian Vault kitöltés",
     "autofillTrustApp": "Trust {{app}}",
     "autofillTrustAppMessage": "This app is asking for your {{domain}} login. Once trusted, it can request passwords and passkeys for any website until you remove it in the Autofill settings.",
     "autofillTrustAppTitle": "Trust this app?",

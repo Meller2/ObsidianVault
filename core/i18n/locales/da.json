@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Din boks er ikke opdateret. Synkroniser venligst din boks og prøv igen."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Avancerede indstillinger",
       "customProxyHeaders": "Tilpassede proxy headers",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Kunne ikke hente, åben app",
     "autofillNoMatchFound": "Ingen match fundet",
     "autofillOpenApp": "Åbn app",
-    "autofillServiceDescription": "AliasVault Auto Fyld",
+    "autofillServiceDescription": "Obsidian Vault Auto Fyld",
     "autofillTrustApp": "Tillid til {{app}}",
     "autofillTrustAppMessage": "Denne app beder om din {{domain}} login. Når du har tillid til det, kan det anmode om adgangskoder og adgangsnøgler for enhver hjemmeside, indtil du fjerner det i AutoFyld indstillinger.",
     "autofillTrustAppTitle": "Hav tillid til denne app?",

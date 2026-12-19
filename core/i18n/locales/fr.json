@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Votre coffre-fort n'est pas à jour. Veuillez synchroniser votre coffre et réessayer."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Paramètres avancés",
       "customProxyHeaders": "En-têtes de proxy personnalisés",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Échec de la récupération, ouvrez l'application",
     "autofillNoMatchFound": "Aucune correspondance trouvée",
     "autofillOpenApp": "Ouvrir l’application",
-    "autofillServiceDescription": "Remplissage automatique AliasVault",
+    "autofillServiceDescription": "Remplissage automatique Obsidian Vault",
     "autofillTrustApp": "Faire confiance à {{app}}",
     "autofillTrustAppMessage": "Cette application demande votre connexion à {{domain}} . Une fois approuvée, elle peut demander des mots de passe et des clés d'accès pour n'importe quel site web jusqu'à ce que vous la supprimiez dans les paramètres de saisie automatique.",
     "autofillTrustAppTitle": "Faire confiance à cette application ?",

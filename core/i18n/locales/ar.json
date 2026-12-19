@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "خزنتك ليست محدثة. يرجى مزامنة خزنتك والمحاولة مرة أخرى."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "إعدادات متقدمة",
       "customProxyHeaders": "عناوين خانات الوكيل المخصصة",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "تعذّر الاسترداد، افتح التطبيق",
     "autofillNoMatchFound": "لم يتم العثور على نتيجة مطابقة",
     "autofillOpenApp": "فتح التطبيق",
-    "autofillServiceDescription": "الملء التلقائي في AliasVault",
+    "autofillServiceDescription": "الملء التلقائي في Obsidian Vault",
     "autofillTrustApp": "الوثوق بـ {{app}}",
     "autofillTrustAppMessage": "يطلب هذا التطبيق تسجيل دخولك لـ {{domain}}. بمجرد الوثوق به، يمكنه طلب كلمات المرور ومفاتيح المرور لأي موقع حتى تزيله في إعدادات الملء التلقائي.",
     "autofillTrustAppTitle": "هل تثق بهذا التطبيق؟",

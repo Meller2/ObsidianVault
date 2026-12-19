@@ -121,7 +121,7 @@ class AutofillService : AutofillService() {
         val appInfo = fieldFinder.appInfo
 
         // Ignore requests from our own unlock page as this would cause a loop
-        if (appInfo == "net.aliasvault.app") {
+        if (appInfo == packageName) {
             callback(null)
             return
         }

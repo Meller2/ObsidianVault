@@ -94,7 +94,7 @@ android {
 
     namespace 'net.aliasvault.app'
     defaultConfig {
-        applicationId 'net.aliasvault.app'
+        applicationId 'com.obsidianvault.app'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 3300100

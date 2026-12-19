@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Ваше хранилище не обновлено. Пожалуйста, синхронизируйте ваше хранилище и повторите попытку."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Дополнительные настройки",
       "customProxyHeaders": "Пользовательские заголовки прокси",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Не удалось извлечь, открыть приложение",
     "autofillNoMatchFound": "Совпадений не найдено",
     "autofillOpenApp": "Открыть приложение",
-    "autofillServiceDescription": "Автозаполнение AliasVault",
+    "autofillServiceDescription": "Автозаполнение Obsidian Vault",
     "autofillTrustApp": "Доверять {{app}}",
     "autofillTrustAppMessage": "Приложение запрашивает вход для {{domain}}. Доверенные приложения могут запрашивать пароли и ключи доступа любых сайтов, пока вы не уберёте их в настройках автозаполнения.",
     "autofillTrustAppTitle": "Доверять этому приложению?",

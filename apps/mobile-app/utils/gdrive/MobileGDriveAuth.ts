@@ -60,7 +60,7 @@ export type MobileGDriveSession = {
  * Return the Android OAuth custom-scheme redirect URI registered in `AndroidManifest.xml`.
  */
 export function getAndroidRedirectUri(_clientId?: string): string {
-  return 'net.aliasvault.app:/oauth2redirect';
+  return 'com.obsidianvault.app:/oauth2redirect';
 }
 
 /**

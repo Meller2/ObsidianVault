@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Seiful tău nu este actualizat. Sincronizează seiful și încearcă din nou."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Setări avansate",
       "customProxyHeaders": "Antete proxy personalizate",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Preluare eșuată, deschide aplicația",
     "autofillNoMatchFound": "Nicio potrivire găsită",
     "autofillOpenApp": "Deschide aplicația",
-    "autofillServiceDescription": "Completare automată AliasVault",
+    "autofillServiceDescription": "Completare automată Obsidian Vault",
     "autofillTrustApp": "Ai încredere în {{app}}",
     "autofillTrustAppMessage": "Această aplicație solicită datele tale de autentificare pentru {{domain}}. După ce o marchezi ca fiind de încredere, aceasta va putea solicita parole și chei de acces passkeys pentru orice site web, până când o elimini din setările de completare automată.",
     "autofillTrustAppTitle": "Ai încredere în această aplicație?",

@@ -9,7 +9,7 @@
 ## 1. Создай проект и включи Drive API
 
 1. Открой [Google Cloud Console](https://console.cloud.google.com/).
-2. Создай новый проект (например, `AliasVault-Drive`).
+2. Создай новый проект (например, `ObsidianVault-Drive`).
 3. Перейди в **APIs & Services → Library**.
 4. Найди **Google Drive API** и нажми **Enable**.
 
@@ -41,10 +41,10 @@
 
 ### Android-приложение
 1. Тип: **Android**.
-2. Укажи `package name`: `net.aliasvault.app`.
+2. Укажи `package name`: `com.obsidianvault.app`.
 3. Укажи **SHA-1** сертификата подписи (для текущей сборки из проекта):
    `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25`
-4. Обязательно включи **Enable custom URI scheme** (в расширенных настройках клиента) — тогда после входа в Google браузер сразу вернёт тебя обратно в приложение по адресу `net.aliasvault.app:/oauth2redirect`.
+4. Обязательно включи **Enable custom URI scheme** (в расширенных настройках клиента) — тогда после входа в Google браузер сразу вернёт тебя обратно в приложение по адресу `com.obsidianvault.app:/oauth2redirect`.
 
 ---
 

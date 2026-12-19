@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Tu bóveda no está actualizada. Por favor, sincroniza tu bóveda e inténtalo de nuevo."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "Configuración avanzada",
       "customProxyHeaders": "Cabeceras proxy personalizadas",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Fallo al recuperar, abrir aplicación",
     "autofillNoMatchFound": "No se ha encontrado ninguna coincidencia",
     "autofillOpenApp": "Abrir aplicación",
-    "autofillServiceDescription": "AutoFill de AliasVault",
+    "autofillServiceDescription": "AutoFill de Obsidian Vault",
     "autofillTrustApp": "Confiar en {{app}}",
     "autofillTrustAppMessage": "Esta aplicación te está pidiendo tus datos de inicio de sesión de {{domain}}. Una vez que le hayas dado tu consentimiento, podrá solicitar contraseñas y claves de acceso para cualquier sitio web hasta que la elimines en la configuración de Autocompletar.",
     "autofillTrustAppTitle": "¿Confiar en esta aplicación?",

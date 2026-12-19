@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "보관함이 최신 상태가 아닙니다. 보관함을 동기화한 후 다시 시도하세요."
   },
   "app": {
-    "appName": "AliasVault",
+    "appName": "Obsidian Vault",
     "loginSettings": {
       "advancedSettings": "고급 설정",
       "customProxyHeaders": "사용자 지정 프록시 헤더",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "가져오지 못했습니다. 앱을 여세요",
     "autofillNoMatchFound": "일치하는 항목 없음",
     "autofillOpenApp": "앱 열기",
-    "autofillServiceDescription": "AliasVault 자동 완성",
+    "autofillServiceDescription": "Obsidian Vault 자동 완성",
     "autofillTrustApp": "Trust {{app}}",
     "autofillTrustAppMessage": "This app is asking for your {{domain}} login. Once trusted, it can request passwords and passkeys for any website until you remove it in the Autofill settings.",
     "autofillTrustAppTitle": "Trust this app?",

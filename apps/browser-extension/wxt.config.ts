@@ -96,14 +96,14 @@ export default defineConfig({
     }
 
     return {
-      name: "AliasVault",
-      description: "AliasVault Browser AutoFill Extension. Keeping your personal information private.",
+      name: "Obsidian Vault",
+      description: "Obsidian Vault — private local-first password manager synced with your Google Drive.",
       version: "0.33.0",
       content_security_policy: {
         extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
       },
       action: {
-        default_title: "AliasVault"
+        default_title: "Obsidian Vault"
       },
       permissions,
       // Requested from the autofill settings to turn off the browser's built-in password manager (Safari has no privacy API)
@@ -134,7 +134,7 @@ export default defineConfig({
       ...(browser === 'firefox' ? {
         browser_specific_settings: {
           gecko: {
-            id: "{a06e3383-fc5f-431d-8405-1c54c2f85971}",
+            id: "obsidian-vault@meller2.github.io",
             data_collection_permissions: {
               required: ["none"]
             }

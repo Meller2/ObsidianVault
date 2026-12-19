@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "AliasVault",
-    "slug": "AliasVault",
+    "name": "Obsidian Vault",
+    "slug": "obsidian-vault",
     "version": "0.33.0-alpha",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "aliasvault",
+    "scheme": "obsidianvault",
     "userInterfaceStyle": "automatic",
     "platforms": [
       "ios",
@@ -14,14 +14,14 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "net.aliasvault.app"
+      "bundleIdentifier": "com.obsidianvault.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000000"
       },
-      "package": "net.aliasvault.app"
+      "package": "com.obsidianvault.app"
     },
     "web": {
       "bundler": "metro",

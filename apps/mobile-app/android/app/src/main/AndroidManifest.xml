@@ -129,10 +129,8 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="aliasvault"/>
-        <data android:scheme="net.aliasvault.app"/>
-        <data android:scheme="exp+aliasvault"/>
-        <data android:scheme="net.aliasvault.app"/>
+        <data android:scheme="obsidianvault"/>
+        <data android:scheme="com.obsidianvault.app"/>
       </intent-filter>
       <!-- 2FA setup links, from a QR code read by the camera or a link in another app -->
       <intent-filter>
