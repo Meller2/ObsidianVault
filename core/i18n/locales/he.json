@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "הכספת שלך אינה עדכנית. נא לסנכרן את הכספת שלך ולנסות שוב."
   },
   "app": {
-    "appName": "Obsidian Vault",
+    "appName": "ObsidianVault",
     "loginSettings": {
       "advancedSettings": "הגדרות מתקדמות",
       "customProxyHeaders": "Custom proxy headers",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "המשיכה נכשלה, נא לפתוח את היישום",
     "autofillNoMatchFound": "No match found",
     "autofillOpenApp": "פתיחת היישום",
-    "autofillServiceDescription": "השלמה אוטומטית עם Obsidian Vault",
+    "autofillServiceDescription": "השלמה אוטומטית עם ObsidianVault",
     "autofillTrustApp": "Trust {{app}}",
     "autofillTrustAppMessage": "This app is asking for your {{domain}} login. Once trusted, it can request passwords and passkeys for any website until you remove it in the Autofill settings.",
     "autofillTrustAppTitle": "Trust this app?",

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LOGO_COLOR, LOGO_MARK_PATH_DATA } from '@/utils/constants/logo';
+import { LOGO_MARK_PATHS } from '@/utils/constants/logo';
 
 type LogoProps = {
   className?: string;
@@ -11,7 +11,7 @@ type LogoProps = {
 }
 
 /**
- * Logo component.
+ * ObsidianVault faceted crystal keyhole logo component.
  */
 const Logo: React.FC<LogoProps> = ({
   className = '',
@@ -25,28 +25,28 @@ const Logo: React.FC<LogoProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       xmlSpace="preserve"
       version="1.1"
-      viewBox="0 0 2000 500"
+      viewBox={showText ? '0 0 2150 500' : '0 0 500 500'}
       width={width}
       height={height}
       className={className}
     >
-      {/* Logo mark */}
-      {LOGO_MARK_PATH_DATA.map((d, index) => (
-        <path key={index} d={d} fill={LOGO_COLOR} />
+      {/* Faceted crystal keyhole mark */}
+      {LOGO_MARK_PATHS.map((p, index) => (
+        <path key={index} d={p.d} fill={p.fill} />
       ))}
 
       {/* Wordmark - only show if showText is true */}
       {showText && (
         <text
-          x="550"
-          y="355"
+          x="520"
+          y="348"
           fontFamily="Arial, Helvetica, sans-serif"
           fontWeight="700"
-          fontSize="290"
-          letterSpacing="-7"
+          fontSize="260"
+          letterSpacing="-6"
           fill={color}
         >
-          AliasVault
+          ObsidianVault
         </text>
       )}
     </svg>

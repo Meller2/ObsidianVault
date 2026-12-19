@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "O seu cofre não está atualizado. Por favor, sincronize o seu cofre e tente novamente."
   },
   "app": {
-    "appName": "Obsidian Vault",
+    "appName": "ObsidianVault",
     "loginSettings": {
       "advancedSettings": "Configurações avançadas",
       "customProxyHeaders": "Cabeçalhos de proxy personalizados",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Falha ao recuperar, abra a aplicação",
     "autofillNoMatchFound": "Nenhum resultado encontrado",
     "autofillOpenApp": "Abrir aplicação",
-    "autofillServiceDescription": "Preenchimento Automático do Obsidian Vault",
+    "autofillServiceDescription": "Preenchimento Automático do ObsidianVault",
     "autofillTrustApp": "Trust {{app}}",
     "autofillTrustAppMessage": "This app is asking for your {{domain}} login. Once trusted, it can request passwords and passkeys for any website until you remove it in the Autofill settings.",
     "autofillTrustAppTitle": "Trust this app?",

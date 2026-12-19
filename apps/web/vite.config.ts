@@ -58,8 +58,8 @@ function loadingProgress(): Plugin {
         return item.type === 'chunk' ? Buffer.byteLength(item.code) : typeof item.source === 'string' ? Buffer.byteLength(item.source) : item.source.byteLength;
       };
       const files = [entry.fileName, ...entry.imports, ...(entry.viteMetadata?.importedCss ?? [])];
-      const assets: { url: string; size: number; wasm?: boolean }[] = [...new Set(files)].map((fileName) => ({ url: `/${fileName}`, size: sizeOf(fileName) }));
-      assets.push({ url: `/${wasm.fileName}`, size: sizeOf(wasm.fileName), wasm: true });
+      const assets: { url: string; size: number; wasm?: boolean }[] = [...new Set(files)].map((fileName) => ({ url: `${WEB_BASE}${fileName}`, size: sizeOf(fileName) }));
+      assets.push({ url: `${WEB_BASE}${wasm.fileName}`, size: sizeOf(wasm.fileName), wasm: true });
       return [{ tag: 'script', children: `window.__loadingAssets=${JSON.stringify(assets)};${EARLY_LOAD_SCRIPT}`, injectTo: 'head-prepend' }];
     },
   };
@@ -109,8 +109,12 @@ function minifyIndexHtml(): Plugin {
   };
 }
 
+const RAW_BASE = process.env.VITE_BASE_PATH || '/';
+const WEB_BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
+
 // See https://vite.dev/config/
 export default defineConfig({
+  base: WEB_BASE,
   define: {
     __APP_VERSION__: JSON.stringify(APP_VERSION),
   },

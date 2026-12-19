@@ -82,10 +82,12 @@ const TopMenu: React.FC = () => {
       <nav className="fixed z-30 w-full bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 py-3 px-4">
         <div className="flex justify-between items-center min-h-[42px] max-w-screen-2xl mx-auto relative">
           <div className="flex flex-shrink-0 justify-start items-center relative">
-            <NavLink to="/" className="flex mr-0 sm:mr-4 lg:mr-8">
-              <img src="/img/logo-cropped.png" className="mr-3 h-8 w-10" alt="AliasVault Logo" />
+            <NavLink to="/" className="flex mr-0 sm:mr-4 lg:mr-8 items-center">
+              <div className="mr-3 h-9 w-9 rounded-xl bg-black border border-white/15 flex items-center justify-center">
+                <img src={`${import.meta.env.BASE_URL}img/logo-cropped.png`} className="h-7 w-7 object-contain" alt="ObsidianVault Logo" />
+              </div>
               <span className="self-center hidden sm:flex text-2xl font-semibold content-start align-top whitespace-nowrap dark:text-white">
-                AliasVault
+                ObsidianVault
                 <span className="text-primary-500 text-[10px] ml-1 font-normal hidden sm:inline-block">{isGDriveMode ? 'Drive' : t('web.topMenu.betaLabel')}</span>
               </span>
             </NavLink>

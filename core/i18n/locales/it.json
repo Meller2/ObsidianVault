@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "La tua cassaforte non è aggiornata. Per favore sincronizza la tua cassaforte e riprova."
   },
   "app": {
-    "appName": "Obsidian Vault",
+    "appName": "ObsidianVault",
     "loginSettings": {
       "advancedSettings": "Impostazioni avanzate",
       "customProxyHeaders": "Headers proxy personalizzate",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "Impossibile recuperare, aprire l'app",
     "autofillNoMatchFound": "Nessuna corrispondenza trovata",
     "autofillOpenApp": "Apri app",
-    "autofillServiceDescription": "Riempimento Automatico Obsidian Vault",
+    "autofillServiceDescription": "Riempimento Automatico ObsidianVault",
     "autofillTrustApp": "Fidati di {{app}}",
     "autofillTrustAppMessage": "Questa app sta richiedendo l'accesso per {{domain}} . Una volta consentito, potrà richiedere password e passkey per qualsiasi sito web fino a quando non verrà rimossa nelle impostazioni di riempimento automatico.",
     "autofillTrustAppTitle": "Autorizzare questa app?",

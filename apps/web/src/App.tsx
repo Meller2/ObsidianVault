@@ -42,7 +42,7 @@ import Welcome from '@/pages/Welcome';
  * The route table.
  */
 const App: React.FC = () => (
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       {/* Unauthenticated pages */}
       <Route path="/user/start" element={<Start />} />

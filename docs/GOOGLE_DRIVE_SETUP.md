@@ -28,8 +28,9 @@
 1. **Credentials → Create Credentials → OAuth client ID**.
 2. Тип: **Web application**.
 3. В **Authorized JavaScript origins** добавь адрес, на котором открываешь веб-приложение:
+   - Для опубликованного сайта на GitHub Pages: `https://meller2.github.io`
    - Для локальной разработки: `http://localhost:5173` (и/или твой фактический origin из экрана подключения).
-   - Для хостинга: `https://твой-домен.com`.
+   - Для своего домена: `https://твой-домен.com`.
 4. Скопируй **Client ID** (`...apps.googleusercontent.com`) и вставь:
    - либо прямо на экране **Подключить Google Диск** в приложении,
    - либо в `apps/web/.env` как `VITE_GOOGLE_CLIENT_ID=...`.

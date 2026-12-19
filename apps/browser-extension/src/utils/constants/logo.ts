@@ -1,29 +1,33 @@
 /**
- * AliasVault logo SVG constants for use across the application.
- * The paths come from src/assets/logo.svg, a copy of core/assets/brand/logo.svg written by core/assets/sync.sh.
+ * ObsidianVault logo SVG constants for use across the extension.
+ * Preserves per-facet crystal shading read from src/assets/logo.svg.
  */
 
 import logoSvg from '@/assets/logo.svg?raw';
 
-/** Brand color for the logo, read from the logo file. */
-export const LOGO_COLOR = /fill="(#[0-9A-Fa-f]{3,8})"/.exec(logoSvg)![1];
+export type LogoMarkPath = {
+  d: string;
+  fill: string;
+};
 
-/**
- * Individual path data for the logo mark (viewBox 0 0 500 500), read from the logo file.
- * Use these in React components with <path d={...} fill={LOGO_COLOR} />
- */
-export const LOGO_MARK_PATH_DATA: readonly string[] = Array.from(logoSvg.matchAll(/ d="([^"]+)"/g), m => m[1]);
+/** Parsed crystal keyhole paths with their individual fill colors (viewBox 0 0 500 500). */
+export const LOGO_MARK_PATHS: readonly LogoMarkPath[] = Array.from(
+  logoSvg.matchAll(/<path[^>]*d="([^"]+)"[^>]*fill="(#[0-9A-Fa-f]{3,8})"[^>]*\/?>|<path[^>]*fill="(#[0-9A-Fa-f]{3,8})"[^>]*d="([^"]+)"[^>]*\/?>/g),
+  (m) => ({ d: m[1] ?? m[4], fill: m[2] ?? m[3] }),
+);
 
-/**
- * Logo mark SVG paths as raw HTML string (without container SVG).
- */
-export const LOGO_MARK_PATHS_HTML = LOGO_MARK_PATH_DATA
-  .map(d => `<path d="${d}" fill="${LOGO_COLOR}"/>`)
+/** Primary highlight color for legacy single-color callers. */
+export const LOGO_COLOR = LOGO_MARK_PATHS[0]?.fill ?? '#D5DBE2';
+
+/** Individual path data for the logo mark (viewBox 0 0 500 500). */
+export const LOGO_MARK_PATH_DATA: readonly string[] = LOGO_MARK_PATHS.map((p) => p.d);
+
+/** Logo mark SVG paths as raw HTML string (without container SVG). */
+export const LOGO_MARK_PATHS_HTML = LOGO_MARK_PATHS
+  .map((p) => `<path d="${p.d}" fill="${p.fill}"/>`)
   .join('\n');
 
-/**
- * Complete logo mark SVG with 500x500 viewBox.
- */
+/** Complete logo mark SVG with 500x500 viewBox. */
 export const LOGO_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">${LOGO_MARK_PATHS_HTML}</svg>`;
 
 /**

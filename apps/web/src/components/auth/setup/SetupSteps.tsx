@@ -118,8 +118,8 @@ export const UsernameStep: React.FC<{ defaultUsername: string; inviteCode?: stri
     <StepFrame isLoading={isLoading}>
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg lg:shadow-none p-6 mb-6">
         <div className="flex items-start mb-4">
-          <div className="flex-shrink-0">
-            <img className="h-10 w-10" src="/img/logo.svg" alt={t('auth.setup.usernameStep.assistantAvatarAlt')} />
+          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-black border border-white/15 flex items-center justify-center">
+            <img className="h-7 w-7 object-contain" src={`${import.meta.env.BASE_URL}img/logo-cropped.png`} alt={t('auth.setup.usernameStep.assistantAvatarAlt')} />
           </div>
           <div className="ml-3 bg-primary-500/10 rounded-lg p-3">
             <p className="text-sm text-gray-900 dark:text-white">{t('auth.setup.usernameStep.welcomeMessage')}</p>
@@ -216,8 +216,8 @@ export const PasswordStep: React.FC<{ termsUrl: string; agreedToTerms: boolean; 
     <StepFrame isLoading={isLoading}>
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg lg:shadow-none p-6">
         <div className="flex items-start mb-4">
-          <div className="flex-shrink-0">
-            <img className="h-10 w-10" src="/img/logo.svg" alt={t('auth.setup.usernameStep.assistantAvatarAlt')} />
+          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-black border border-white/15 flex items-center justify-center">
+            <img className="h-7 w-7 object-contain" src={`${import.meta.env.BASE_URL}img/logo-cropped.png`} alt={t('auth.setup.usernameStep.assistantAvatarAlt')} />
           </div>
           <div className="ml-3 bg-primary-500/10 rounded-lg p-3">
             <p className="text-sm text-gray-900 dark:text-white">{t('auth.setup.passwordStep.welcomeMessage')}</p>

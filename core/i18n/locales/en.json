@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "Your vault is not up-to-date. Please synchronize your vault and try again."
   },
   "app": {
-    "appName": "Obsidian Vault",
+    "appName": "ObsidianVault",
     "loginSettings": {
       "advancedSettings": "Advanced settings",
       "customProxyHeaders": "Custom proxy headers",
@@ -1073,7 +1073,7 @@
     "autofillFailedToRetrieve": "Failed to retrieve, open app",
     "autofillNoMatchFound": "No match found",
     "autofillOpenApp": "Open app",
-    "autofillServiceDescription": "Obsidian Vault AutoFill",
+    "autofillServiceDescription": "ObsidianVault AutoFill",
     "autofillTrustApp": "Trust {{app}}",
     "autofillTrustAppMessage": "This app is asking for your {{domain}} login. Once trusted, it can request passwords and passkeys for any website until you remove it in the Autofill settings.",
     "autofillTrustAppTitle": "Trust this app?",

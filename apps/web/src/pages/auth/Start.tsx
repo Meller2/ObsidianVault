@@ -13,7 +13,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 const Start: React.FC = () => {
   const navigate = useNavigate();
   const { isInitialized, isLoggedIn } = useAuth();
-  usePageTitle('AliasVault — Личный сейф паролей');
+  usePageTitle('ObsidianVault — Личный сейф паролей');
 
   useEffect(() => {
     if (isInitialized && isLoggedIn) {
@@ -42,7 +42,7 @@ const Start: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-            Частично локальный менеджер паролей на ядре AliasVault. Всё шифруется у тебя на устройстве через Argon2id и AES-256-GCM — в облако улетает только закрытый контейнер.
+            Частично локальный менеджер паролей. Всё шифруется у тебя на устройстве через Argon2id и AES-256-GCM — в облако улетает только закрытый контейнер.
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-1">
@@ -64,11 +64,11 @@ const Start: React.FC = () => {
         <div className="lg:col-span-5">
           <div className="vault-glass rounded-3xl p-7 sm:p-8 shadow-2xl shadow-primary-900/15 dark:shadow-black/50 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-500 to-violet-600 flex items-center justify-center shadow-lg shadow-primary-600/30">
-                <img src="/img/logo.svg" alt="AliasVault" className="w-8 h-8 brightness-0 invert" />
+              <div className="w-12 h-12 rounded-2xl bg-black border border-white/15 flex items-center justify-center shadow-lg shadow-black/40">
+                <img src={`${import.meta.env.BASE_URL}img/logo-cropped.png`} alt="ObsidianVault" className="w-9 h-9 object-contain" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">AliasVault</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">ObsidianVault</h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">Локально + Google Диск</p>
               </div>
             </div>
@@ -85,7 +85,7 @@ const Start: React.FC = () => {
 
             <div className="pt-4 border-t border-slate-200/70 dark:border-white/10 space-y-2.5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400 text-center">
-                Или используй self-hosted сервер AliasVault
+                Или используй свой self-hosted сервер
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 <Link

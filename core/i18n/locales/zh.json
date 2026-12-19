@@ -33,7 +33,7 @@
     "VAULT_NOT_UP_TO_DATE": "您的密码库不是最新的。请同步您的密码库后重试。"
   },
   "app": {
-    "appName": "Obsidian Vault",
+    "appName": "ObsidianVault",
     "loginSettings": {
       "advancedSettings": "高级设置",
       "customProxyHeaders": "自定义代理标头",
@@ -1065,7 +1065,7 @@
     "autofillFailedToRetrieve": "检索失败，请打开应用",
     "autofillNoMatchFound": "未找到匹配项",
     "autofillOpenApp": "打开应用",
-    "autofillServiceDescription": "Obsidian Vault 自动填充",
+    "autofillServiceDescription": "ObsidianVault 自动填充",
     "autofillTrustApp": "信任 {{app}}",
     "autofillTrustAppMessage": "此应用正在请求您的 {{domain}} 登录信息。如果信任，它就可以请求任何网站的密码和通行密钥，直到您在自动填充设置中将其移除为止。",
     "autofillTrustAppTitle": "信任此应用？",

@@ -96,14 +96,14 @@ export default defineConfig({
     }
 
     return {
-      name: "Obsidian Vault",
-      description: "Obsidian Vault — private local-first password manager synced with your Google Drive.",
+      name: "ObsidianVault",
+      description: "ObsidianVault — private local-first password manager synced with your Google Drive.",
       version: "0.33.0",
       content_security_policy: {
         extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
       },
       action: {
-        default_title: "Obsidian Vault"
+        default_title: "ObsidianVault"
       },
       permissions,
       // Requested from the autofill settings to turn off the browser's built-in password manager (Safari has no privacy API)
