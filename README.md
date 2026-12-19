@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://meller2.github.io/aliasvault/"><strong>Открыть сайт</strong></a> ·
-  <a href="https://github.com/Meller2/aliasvault/releases/latest"><strong>Скачать на Android и в браузер</strong></a> ·
+  <a href="https://meller2.github.io/ObsidianVault/"><strong>Открыть сайт</strong></a> ·
+  <a href="https://github.com/Meller2/ObsidianVault/releases/latest"><strong>Скачать на Android и в браузер</strong></a> ·
   <a href="docs/HOW_TO_USE.md"><strong>Инструкция с нуля</strong></a>
 </p>
 
@@ -19,7 +19,7 @@
 
 ## Что внутри
 
-- **`apps/web`** — веб-приложение (работает на GitHub Pages по ссылке https://meller2.github.io/aliasvault/)
+- **`apps/web`** — веб-приложение (работает на GitHub Pages по ссылке https://meller2.github.io/ObsidianVault/)
 - **`apps/mobile-app`** — самостоятельное приложение для Android (`com.obsidianvault.app`) с автозаполнением
 - **`apps/browser-extension`** — расширения для Chrome, Edge, Brave, Яндекс Браузера и Firefox
 - **`core/`** — общее шифрование и синхронизация с Google Диском

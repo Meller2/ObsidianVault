@@ -4,12 +4,12 @@
 
 ## Прямые ссылки
 
-- **Веб-сайт (работает с любого устройства):** https://meller2.github.io/aliasvault/
-- **Скачать приложение на Android и расширения для браузеров:** https://github.com/Meller2/aliasvault/releases/latest
+- **Веб-сайт (работает с любого устройства):** https://meller2.github.io/ObsidianVault/
+- **Скачать приложение на Android и расширения для браузеров:** https://github.com/Meller2/ObsidianVault/releases/latest
   - `ObsidianVault-android.apk` — приложение для телефона Android
   - `ObsidianVault-chrome.zip` — расширение для Chrome, Edge, Brave, Yandex Browser
   - `ObsidianVault-firefox.zip` — расширение для Firefox
-- **Твой проект на GitHub:** https://github.com/Meller2/aliasvault
+- **Твой проект на GitHub:** https://github.com/Meller2/ObsidianVault
 
 ---
 
@@ -29,7 +29,7 @@ Google никому не даёт доступ к твоему Диску без
    - В разделе **Test users** (Тестовые пользователи) добавь свой Gmail-адрес (этого достаточно для личного использования и друзей).
 5. Перейди в **APIs & Services → Credentials → Create Credentials → OAuth client ID** и создай ключи для тех устройств, которыми будешь пользоваться:
 
-### Для сайта (`https://meller2.github.io/aliasvault/`)
+### Для сайта (`https://meller2.github.io/ObsidianVault/`)
 - Тип: **Web application**
 - В поле **Authorized JavaScript origins** вставь:
   ```
@@ -58,7 +58,7 @@ Google никому не даёт доступ к твоему Диску без
 
 ## Шаг 2. Как начать пользоваться сайтом
 
-1. Открой https://meller2.github.io/aliasvault/
+1. Открой https://meller2.github.io/ObsidianVault/
 2. Нажми **«Подключить Google Диск»**.
 3. Вставь свой **Client ID** для сайта и нажми **Войти через Google**.
 4. Выбери свой Google-аккаунт и разреши доступ к скрытой папке приложения.
@@ -69,7 +69,7 @@ Google никому не даёт доступ к твоему Диску без
 
 ## Шаг 3. Как поставить и настроить на Android
 
-1. На телефоне открой https://github.com/Meller2/aliasvault/releases/latest
+1. На телефоне открой https://github.com/Meller2/ObsidianVault/releases/latest
 2. Скачай и запусти **`ObsidianVault-android.apk`** (если телефон спросит разрешение на установку из браузера — разреши).
 3. Открой **ObsidianVault** и нажми **«Войти через Google Диск»**.
 4. Вставь свой **Client ID** для Android и войди в Google-аккаунт.
@@ -81,14 +81,14 @@ Google никому не даёт доступ к твоему Диску без
 ## Шаг 4. Как поставить расширение в браузер
 
 ### Chrome / Edge / Brave / Яндекс Браузер
-1. Скачай **`ObsidianVault-chrome.zip`** со страницы https://github.com/Meller2/aliasvault/releases/latest и **распакуй** архив в отдельную папку (например, `C:\ObsidianVault-ext`).
+1. Скачай **`ObsidianVault-chrome.zip`** со страницы https://github.com/Meller2/ObsidianVault/releases/latest и **распакуй** архив в отдельную папку (например, `C:\ObsidianVault-ext`).
 2. Открой в адресной строке `chrome://extensions` (или `edge://extensions`).
 3. Справа сверху включи **«Режим разработчика»** (Developer mode).
 4. Нажми **«Загрузить распакованное»** (Load unpacked) и выбери распакованную папку.
 5. Закрепи иконку кристалла ObsidianVault на панели браузера, открой расширение → **«Подключить Google Диск»**, скопируй адрес возврата для Google Cloud Console, вставь свой Client ID и войди.
 
 ### Firefox
-1. Скачай **`ObsidianVault-firefox.zip`** со страницы https://github.com/Meller2/aliasvault/releases/latest.
+1. Скачай **`ObsidianVault-firefox.zip`** со страницы https://github.com/Meller2/ObsidianVault/releases/latest.
 2. Открой `about:debugging#/runtime/this-firefox`.
 3. Нажми **«Загрузить временное дополнение…»** и выбери скачанный архив (или файл `manifest.json` из распакованной папки).
 4. Открой расширение → **«Подключить Google Диск»** → вставь Client ID и войди.
