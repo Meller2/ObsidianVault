@@ -81,7 +81,8 @@ export default defineConfig({
       "contextMenus",
       "scripting",
       "clipboardWrite",
-      "alarms"
+      "alarms",
+      "identity"
     ];
 
     // Only add offscreen permission for Chrome and Edge
@@ -179,7 +180,7 @@ export default defineConfig({
       viteStaticCopy({
         targets: [
           {
-            src: path.resolve(CORE_DIR, 'client/wasm-extension/aliasvault_core_bg.wasm'),
+            src: path.resolve(CORE_DIR, 'client/wasm-extension/aliasvault_core_bg.wasm').replace(/\\/g, '/'),
             dest: 'src'
           }
         ]

@@ -14,6 +14,8 @@ import { handleClearSession, handleFullVaultSync, handleStoreAccountKey } from '
 
 import { StorageKeys } from '@/utils/constants/storageKeys';
 import { logExpected, logFailure } from '@/utils/Diagnostics';
+import { createExtensionGDriveBackend, extensionGDriveAuthProvider } from '@/utils/gdrive/ExtensionGDriveAuthProvider';
+import { cacheExtensionGDriveKeyChain } from '@/utils/gdrive/ExtensionGDriveSession';
 import { accountKeyFromPinKey } from '@/utils/LegacyKeyConversion';
 import { LocalPreferencesService } from '@/utils/LocalPreferencesService';
 import { sendMessage } from '@/utils/messaging/ExtensionMessaging';
@@ -101,6 +103,11 @@ async function failureResult(context: string, err: unknown): Promise<BackgroundA
  * page can tell the user it needs updating.
  */
 async function checkServerStatus(webApi: WebApiService): Promise<{ online: boolean; offline: boolean } | { logout: BackgroundAuthResult }> {
+  if (await webApi.isGDriveMode()) {
+    const token = (await extensionGDriveAuthProvider.getAccessToken()) ?? (await extensionGDriveAuthProvider.refreshAccessToken());
+    return token ? { online: true, offline: false } : { online: false, offline: true };
+  }
+
   try {
     const status = await webApi.getStatus();
     if (status.serverVersion === '0.0.0') {
@@ -151,19 +158,47 @@ async function markUnlocked(offline: boolean, broadcast: boolean): Promise<void>
 }
 
 /**
+ * Run interactive Google OAuth sign-in in the background so popup closure does not abort `launchWebAuthFlow`.
+ */
+export async function handleGDriveSignIn(data: { clientId?: string }): Promise<{ success: boolean; email?: string; error?: string }> {
+  try {
+    const tokenInfo = await extensionGDriveAuthProvider.signInInteractive(data.clientId);
+    return { success: true, email: tokenInfo.email };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : 'Не удалось подключить Google Диск.' };
+  }
+}
+
+/**
  * Unlock the vault with the master password, online against the server's key chain or offline against the cached one.
  */
 export function handleUnlockWithPassword(data: { password: string }): Promise<BackgroundAuthResult> {
   return runExclusive(async () => {
     const webApi = new WebApiService();
+    const isGDrive = await webApi.isGDriveMode();
     const status = await checkServerStatus(webApi);
     if ('logout' in status) {
       return status.logout;
     }
 
     try {
-      // Throws an unlock-key-rejected (E-206) error on a wrong password.
-      const accountKey = await UnlockService.unlockWithPassword(data.password, { online: status.online, webApi });
+      let accountKey: string;
+      if (isGDrive) {
+        try {
+          accountKey = await UnlockService.verifyPasswordOffline(data.password);
+        } catch (offlineErr) {
+          if (offlineErr instanceof MissingDerivationParamsError) {
+            const session = await createExtensionGDriveBackend().unlockRemoteVault(data.password);
+            await cacheExtensionGDriveKeyChain(session);
+            accountKey = session.accountKey;
+          } else {
+            throw offlineErr;
+          }
+        }
+      } else {
+        // Throws an unlock-key-rejected (E-206) error on a wrong password.
+        accountKey = await UnlockService.unlockWithPassword(data.password, { online: status.online, webApi });
+      }
       await storeAccountKey(accountKey, status.offline, true);
       await resetFailedAttempts();
       await LocalPreferencesService.resetPasswordUnlockFailedAttempts();

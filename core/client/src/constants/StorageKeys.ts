@@ -26,6 +26,16 @@ export const StorageKeys = {
   CLIENT_URL: 'local:clientUrl',
   /** Custom HTTP headers sent with every request to a self-hosted server. */
   CUSTOM_PROXY_HEADERS: 'local:customProxyHeaders',
+  /** User-configured Google OAuth 2.0 Client ID (persists across logout). */
+  GDRIVE_CLIENT_ID: 'local:gdriveClientId',
+  /** Google OAuth 2.0 access token for `drive.appdata`. */
+  GDRIVE_ACCESS_TOKEN: 'local:gdriveAccessToken',
+  /** Google OAuth 2.0 refresh token when issued (desktop/mobile/extension flows). */
+  GDRIVE_REFRESH_TOKEN: 'local:gdriveRefreshToken',
+  /** Unix timestamp (ms) when the Google OAuth access token expires. */
+  GDRIVE_TOKEN_EXPIRY: 'local:gdriveTokenExpiry',
+  /** Email address of the connected Google account. */
+  GDRIVE_USER_EMAIL: 'local:gdriveUserEmail',
   /** Random id of this install, which per-device vault rows (item usage statistics) are keyed by. */
   DEVICE_ID: 'local:deviceId',
   /** Version reported by the server on the last status call. */
@@ -120,6 +130,10 @@ export const dirtyScopeStorageKey = (scope: VaultMutationScope): `local:${string
 export const AUTH_STORAGE_KEYS: readonly StorageKey[] = [
   StorageKeys.ACCESS_TOKEN,
   StorageKeys.REFRESH_TOKEN,
+  StorageKeys.GDRIVE_ACCESS_TOKEN,
+  StorageKeys.GDRIVE_REFRESH_TOKEN,
+  StorageKeys.GDRIVE_TOKEN_EXPIRY,
+  StorageKeys.GDRIVE_USER_EMAIL,
   StorageKeys.LAST_SYNC_ERROR,
   StorageKeys.CAPABILITIES,
   StorageKeys.MANIFEST_INVITATIONS_REVISION,

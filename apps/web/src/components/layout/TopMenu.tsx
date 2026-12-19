@@ -11,10 +11,12 @@ import NavBarLink from '@/components/layout/NavBarLink';
 import SearchWidget from '@/components/layout/SearchWidget';
 import Icon from '@/components/shared/Icon';
 import MenuItem from '@/components/shared/MenuItem';
+import { ENABLE_EMAIL_ALIASES } from '@/config/FeatureFlags';
 import { useAccountReminders } from '@/context/AccountReminderContext';
 import { useAuth } from '@/context/AuthContext';
 import { useQuickCreate } from '@/context/QuickCreateContext';
 import { useTheme } from '@/context/ThemeContext';
+import { useWebApi } from '@/context/WebApiContext';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useConfirmLogout } from '@/hooks/useConfirmLogout';
 import { useKeyboardShortcut } from '@/hooks/useKeyboardShortcut';
@@ -36,9 +38,15 @@ const TopMenu: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { username } = useAuth();
+  const webApi = useWebApi();
   const { isDarkMode, toggleTheme } = useTheme();
   const confirmLogout = useConfirmLogout();
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
   const [isQuickCreateOpen, setIsQuickCreateOpen] = useState(false);
+
+  useEffect(() => {
+    void webApi.isGDriveMode().then(setIsGDriveMode);
+  }, [webApi]);
   const quickCreateRef = useRef<HTMLDivElement>(null);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
@@ -71,21 +79,21 @@ const TopMenu: React.FC = () => {
 
   return (
     <header>
-      <nav className="fixed z-30 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 py-3 px-4">
+      <nav className="fixed z-30 w-full bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 py-3 px-4">
         <div className="flex justify-between items-center min-h-[42px] max-w-screen-2xl mx-auto relative">
           <div className="flex flex-shrink-0 justify-start items-center relative">
             <NavLink to="/" className="flex mr-0 sm:mr-4 lg:mr-8">
               <img src="/img/logo-cropped.png" className="mr-3 h-8 w-10" alt="AliasVault Logo" />
               <span className="self-center hidden sm:flex text-2xl font-semibold content-start align-top whitespace-nowrap dark:text-white">
                 AliasVault
-                <span className="text-primary-500 text-[10px] ml-1 font-normal hidden sm:inline-block">{t('web.topMenu.betaLabel')}</span>
+                <span className="text-primary-500 text-[10px] ml-1 font-normal hidden sm:inline-block">{isGDriveMode ? 'Drive' : t('web.topMenu.betaLabel')}</span>
               </span>
             </NavLink>
 
             <div className="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1">
               <ul className="flex flex-col mt-4 space-x-6 text-sm font-medium lg:flex-row xl:space-x-8 lg:mt-0">
                 <NavBarLink to="/items">{t('navigation.vault')}</NavBarLink>
-                <NavBarLink to="/emails">{t('emails.title')}</NavBarLink>
+                {ENABLE_EMAIL_ALIASES && !isGDriveMode && <NavBarLink to="/emails">{t('emails.title')}</NavBarLink>}
               </ul>
             </div>
           </div>
@@ -95,6 +103,12 @@ const TopMenu: React.FC = () => {
           </div>
 
           <div className="flex justify-end items-center lg:order-2">
+            {isGDriveMode && (
+              <NavLink to="/settings/google-drive" className="hidden md:inline-flex items-center gap-1.5 mr-2 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Google Диск
+              </NavLink>
+            )}
             <DbStatusIndicator />
             <div ref={quickCreateRef} className="relative ms-1 md:ms-2">
               <button type="button" id="topBarQuickCreateButton" onClick={() => setIsQuickCreateOpen(!isQuickCreateOpen)} aria-expanded={isQuickCreateOpen} title={t('items.quickCreate.newAliasButtonText')} className="flex items-center justify-center h-9 w-9 md:w-auto md:px-4 rounded-lg text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 transition-colors">
@@ -107,7 +121,7 @@ const TopMenu: React.FC = () => {
               <button ref={userButtonRef} onClick={() => setIsUserMenuOpen(!isUserMenuOpen)} type="button" id="userMenuButton" title={username ?? ''} aria-expanded={isUserMenuOpen} className={`flex items-center gap-2 h-9 rounded-full md:pl-0.5 md:pr-2.5 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors ${isUserMenuOpen ? 'bg-gray-100 dark:bg-gray-700' : ''}`}>
                 <span className="relative flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full text-sm font-semibold bg-primary-100 text-primary-900 dark:bg-primary-900/60 dark:text-primary-300">
                   {username?.[0]?.toUpperCase() ?? '?'}
-                  {hasReminders && <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-primary-500 ring-2 ring-white dark:ring-gray-800" aria-hidden="true" />}
+                  {hasReminders && !isGDriveMode && <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-primary-500 ring-2 ring-white dark:ring-gray-800" aria-hidden="true" />}
                 </span>
                 <span className="hidden md:block max-w-[8rem] truncate text-sm font-medium text-gray-700 dark:text-gray-200">{username}</span>
                 <Icon name="chevron-down" className={`hidden md:block w-4 h-4 text-gray-400 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`} />
@@ -125,17 +139,21 @@ const TopMenu: React.FC = () => {
                 </div>
                 <div className="lg:hidden border-t border-gray-200 dark:border-gray-700">
                   <AccountMenuLink onNavigate={closeUserMenu} to="/items" icon="archive" label={t('navigation.vault')} />
-                  <AccountMenuLink onNavigate={closeUserMenu} to="/emails" icon="mail" label={t('emails.title')} />
+                  {ENABLE_EMAIL_ALIASES && !isGDriveMode && <AccountMenuLink onNavigate={closeUserMenu} to="/emails" icon="mail" label={t('emails.title')} />}
                 </div>
                 <div className="border-t border-gray-200 dark:border-gray-700">
-                  <AccountMenuLink onNavigate={closeUserMenu} to="/settings/two-factor" icon={SETTINGS_ICONS.twoFactor} label={t('common.twoFactorAuthentication')}>
-                    {reminders.enableTwoFactor && (
-                      <span title={t('settings.securitySettings.twoFactor.disabledMessage')} className="flex items-center justify-center w-7 h-7">
-                        <span className="w-2 h-2 rounded-full bg-primary-500" aria-hidden="true" />
-                        <span className="sr-only">{t('common.disabled')}</span>
-                      </span>
-                    )}
-                  </AccountMenuLink>
+                  {isGDriveMode ? (
+                    <AccountMenuLink onNavigate={closeUserMenu} to="/settings/google-drive" icon={SETTINGS_ICONS.storage} label="Google Диск" />
+                  ) : (
+                    <AccountMenuLink onNavigate={closeUserMenu} to="/settings/two-factor" icon={SETTINGS_ICONS.twoFactor} label={t('common.twoFactorAuthentication')}>
+                      {reminders.enableTwoFactor && (
+                        <span title={t('settings.securitySettings.twoFactor.disabledMessage')} className="flex items-center justify-center w-7 h-7">
+                          <span className="w-2 h-2 rounded-full bg-primary-500" aria-hidden="true" />
+                          <span className="sr-only">{t('common.disabled')}</span>
+                        </span>
+                      )}
+                    </AccountMenuLink>
+                  )}
                   <AccountMenuLink onNavigate={closeUserMenu} to="/settings/import-export" icon={SETTINGS_ICONS.importExport} label={t('settings.importExport')} />
                   <AccountMenuLink onNavigate={closeUserMenu} to="/settings/apps" icon={SETTINGS_ICONS.apps} label={t('settings.apps.pageTitle')} />
                 </div>

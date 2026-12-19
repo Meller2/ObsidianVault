@@ -1,8 +1,10 @@
+import { WebApiService } from '@aliasvault/client/api/WebApiService';
 import React, { createContext, useContext, useState, useMemo, useCallback } from 'react';
 
 import { useDb } from '@/entrypoints/popup/context/DbContext';
 
 import { StorageKeys } from '@/utils/constants/storageKeys';
+import { extensionGDriveAuthProvider } from '@/utils/gdrive/ExtensionGDriveAuthProvider';
 import { LocalPreferencesService } from '@/utils/LocalPreferencesService';
 import { sendMessage } from '@/utils/messaging/ExtensionMessaging';
 
@@ -107,6 +109,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
    * @param errorMessage Optional error message to display on the login page
    */
   const clearAuthUserInitiated = useCallback(async (errorMessage?: string) : Promise<void> => {
+    if (await new WebApiService().isGDriveMode()) {
+      await extensionGDriveAuthProvider.signOut();
+    }
+
     // Clear local vault data explicitly.
     await sendMessage('VAULT_CLEAR_DATA');
 

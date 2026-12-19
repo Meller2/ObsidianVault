@@ -94,8 +94,8 @@ const MainLayout: React.FC = () => {
       <QuickCreateProvider>
         <ClipboardCountdownBar />
         <TopMenu />
-        <div className="flex pt-16 mb-4 lg:mb-16 overflow-x-hidden bg-gray-100 dark:bg-gray-900 relative">
-          <div id="main-content" className="relative w-full max-w-screen-2xl mx-auto h-full overflow-y-auto bg-gray-100 dark:bg-gray-900 min-h-[300px]">
+        <div className="flex pt-16 mb-4 lg:mb-16 overflow-x-hidden bg-slate-50 dark:bg-[#0b0f19] relative min-h-dvh">
+          <div id="main-content" className="relative w-full max-w-screen-2xl mx-auto h-full overflow-y-auto bg-slate-50 dark:bg-[#0b0f19] min-h-[300px]">
             <main>
               <GlobalNotificationDisplay />
               <Outlet />

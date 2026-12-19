@@ -748,6 +748,13 @@ export default function LoginScreen() : React.ReactNode {
                 </View>
               ) : (
                 <View style={styles.formContainer}>
+                  <RobustPressable
+                    style={[styles.button, styles.primaryButton]}
+                    onPress={() => router.push('/gdrive-connect')}
+                    testID="gdrive-connect-button"
+                  >
+                    <Text style={styles.buttonText}>Подключить Google Диск</Text>
+                  </RobustPressable>
                   <Text style={styles.label}>{t('auth.username')}</Text>
                   <View style={styles.inputContainer}>
                     <MaterialIcons

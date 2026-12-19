@@ -3,6 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  .dark body {
+    background-color: #0b0f19;
+    @apply text-slate-100;
+  }
+
   input::placeholder,
   textarea::placeholder {
     color: theme('colors.gray.500');
@@ -12,6 +21,53 @@
   .dark textarea::placeholder {
     color: theme('colors.gray.400');
   }
+}
+
+.vault-glass {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .vault-glass {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vault-hero-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.18), transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(139, 92, 246, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.1), transparent 40%),
+    #f8fafc;
+}
+
+.dark .vault-hero-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 44%),
+    radial-gradient(circle at 86% 12%, rgba(139, 92, 246, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.1), transparent 42%),
+    #0b0f19;
+}
+
+/* Subtle custom scrollbars for a crisp desktop/web feel. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
 }
 
 /*
@@ -31,9 +87,9 @@ TODO: migrate all styles to native Tailwind CSS and components where possible.
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #d68338;
+    background: #4f46e5;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
 }
 
 .av-range-slider::-moz-range-thumb {
@@ -41,9 +97,9 @@ TODO: migrate all styles to native Tailwind CSS and components where possible.
     height: 16px;
     border: none;
     border-radius: 50%;
-    background: #d68338;
+    background: #4f46e5;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
 }
 
 /* Shared spinner styles. */
@@ -76,31 +132,31 @@ TODO: migrate all styles to native Tailwind CSS and components where possible.
 }
 
 .cloud-shape-inverted {
-    border: 6px solid #eabf69;
+    border: 6px solid #6366f1;
     border-radius: 9999px;
     padding: 13px 26px;
     display: flex;
     gap: 10px;
     align-items: center;
     background-color: transparent;
-    box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 18px 2px rgba(99, 102, 241, 0.25);
 }
 
 .cloud-shape-inline-enhanced {
-    background-color: #eabf69;
+    background-color: #4f46e5;
     border-radius: 9999px;
     padding: 8px 20px;
     display: flex;
     gap: 10px;
     align-items: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.25);
 }
 
 .dot-inverted {
     width: 10px;
     height: 10px;
     border-radius: 9999px;
-    background-color: #eabf69;
+    background-color: #818cf8;
     animation: pulse-inverted 1.4s infinite ease-in-out;
 }
 

@@ -40,7 +40,12 @@ const Settings: React.FC = () => {
   const { setIsInitialLoading } = useLoading();
   const navigate = useNavigate();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
   const isDefaultPasswordManagerReminderShown = useDefaultPasswordManagerReminder();
+
+  useEffect(() => {
+    void webApi.isGDriveMode().then(setIsGDriveMode);
+  }, [webApi]);
   const pageRef = useRef<HTMLDivElement>(null);
   const navigationType = useNavigationType();
   useListScrollRestore({ key: 'settings', isReady: true, canRestore: navigationType === 'POP', rowsRef: pageRef });
@@ -198,6 +203,17 @@ const Settings: React.FC = () => {
           </div>
         </section>
 
+        {isGDriveMode && (
+          <SettingsGroup title="Облачная синхронизация">
+            <SettingsRow
+              id="google-drive-settings-button"
+              label="Google Диск (appDataFolder)"
+              onClick={() => navigate('/settings/google-drive')}
+              icon={SETTINGS_ICONS.storage}
+            />
+          </SettingsGroup>
+        )}
+
         <SettingsGroup title={t('settings.autofill')}>
           <SettingsRow
             id="autofill-settings-button"
@@ -251,7 +267,7 @@ const Settings: React.FC = () => {
         </SettingsGroup>
 
         <SettingsGroup title={t('navigation.vault')}>
-          {hasCapability(CapabilityKeys.VaultSharing) && (
+          {!isGDriveMode && hasCapability(CapabilityKeys.VaultSharing) && (
             <SettingsRow
               id="folder-sharing-settings-button"
               label={sharingText.folderSharingTitle}

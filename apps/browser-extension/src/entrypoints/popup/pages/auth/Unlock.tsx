@@ -89,6 +89,8 @@ const Unlock: React.FC = () => {
 
   // Logout confirmation state
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
+  const [gdriveNeedsReconnect, setGdriveNeedsReconnect] = useState(false);
 
   /**
    * Make status call to API which acts as health check.
@@ -97,6 +99,17 @@ const Unlock: React.FC = () => {
    */
   const checkStatus = async () : Promise<{ online: boolean; error: string | null }> => {
     try {
+      const gdrive = await webApi.isGDriveMode();
+      setIsGDriveMode(gdrive);
+      if (gdrive) {
+        const { extensionGDriveAuthProvider } = await import('@/utils/gdrive/ExtensionGDriveAuthProvider');
+        const hasToken = await extensionGDriveAuthProvider.hasValidToken();
+        setIsInitialLoading(false);
+        setGdriveNeedsReconnect(!hasToken);
+        await dbContext.setIsOffline(!hasToken);
+        return { online: hasToken, error: null };
+      }
+
       const statusResponse = await webApi.getStatus();
 
       // Server is offline (network error) - this is OK for unlock, we can use local vault
@@ -724,7 +737,26 @@ const Unlock: React.FC = () => {
           </Button>
 
           {/* Mobile Unlock Button (only shown when server is online as it requires the server) */}
-          {!dbContext.isOffline && (
+          {isGDriveMode && gdriveNeedsReconnect && (
+            <button
+              type="button"
+              onClick={() => {
+                void sendMessage('AUTH_GDRIVE_SIGN_IN', {})
+                  .then(async (res) => {
+                    if (res.success) {
+                      setGdriveNeedsReconnect(false);
+                      await dbContext.setIsOffline(false);
+                    } else {
+                      setError(res.error ?? 'Не удалось переподключить Google Диск.');
+                    }
+                  });
+              }}
+              className="w-full max-w-md mt-3 px-4 py-2 text-xs font-medium text-center text-amber-800 bg-amber-500/10 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 dark:text-amber-200 transition-colors"
+            >
+              Переподключить Google Диск
+            </button>
+          )}
+          {!dbContext.isOffline && !isGDriveMode && (
             <button
               type="button"
               onClick={() => setShowMobileUnlockModal(true)}

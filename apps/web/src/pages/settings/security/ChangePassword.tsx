@@ -1,8 +1,10 @@
 import { apiErrorMessage } from '@aliasvault/client/api/errors/ApiErrorMessage';
+import { AppErrorCode, extractErrorCode } from '@aliasvault/client/api/errors/AppErrorCodes';
 import { IncorrectPasswordError, MasterPasswordService, PasswordChangedElsewhereError } from '@aliasvault/client/auth/MasterPasswordService';
+import { VaultKeyService } from '@aliasvault/client/auth/VaultKeyService';
 import { syncErrorMessage } from '@aliasvault/client/sync/SyncErrorMessage';
 import { MIN_ACCEPTED_PASSWORD_LENGTH } from '@aliasvault/client/utilities/PasswordStrength';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
@@ -19,6 +21,7 @@ import { useNotifications } from '@/context/NotificationContext';
 import { useWebApi } from '@/context/WebApiContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useVaultSync } from '@/hooks/useVaultSync';
+import { createWebGDriveBackend } from '@/services/WebGDriveAuthProvider';
 import { WebAuthnService } from '@/utils/WebAuthnService';
 import { vaultStore } from '@/vault/VaultStore';
 
@@ -54,7 +57,12 @@ const ChangePassword: React.FC = () => {
 
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [rotateKeys, setRotateKeys] = useState(false);
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
   const [currentPassword, setCurrentPassword] = useState('');
+
+  useEffect(() => {
+    void webApi.isGDriveMode().then(setIsGDriveMode);
+  }, [webApi]);
   const [newPassword, setNewPassword] = useState('');
   const [newPasswordConfirm, setNewPasswordConfirm] = useState('');
   const [validationError, setValidationError] = useState('');
@@ -157,6 +165,15 @@ const ChangePassword: React.FC = () => {
     showLoading(t('settings.securitySettings.changePassword.changingPasswordMessage'));
     notifications.clearMessages();
     try {
+      if (isGDriveMode) {
+        const result = await createWebGDriveBackend().changeMasterPassword(currentPassword, newPassword);
+        await VaultKeyService.persistNewAccountKey(result.newEncryptedAccountKey, result.derivationParams, result.accountKey);
+        setCurrentPassword('');
+        setNewPassword('');
+        setNewPasswordConfirm('');
+        notifications.addSuccessMessage(t('settings.securitySettings.changePassword.passwordChangedSuccessfully'), true);
+        return;
+      }
       if (rotateKeys) {
         await changePasswordAndRotateKeys();
         return;
@@ -168,7 +185,7 @@ const ChangePassword: React.FC = () => {
       notifications.addSuccessMessage(t('settings.securitySettings.changePassword.passwordChangedSuccessfully'), true);
     } catch (error) {
       console.error('Password change failed:', error);
-      if (error instanceof IncorrectPasswordError) {
+      if (error instanceof IncorrectPasswordError || (error instanceof Error && extractErrorCode(error.message) === AppErrorCode.UNLOCK_KEY_REJECTED)) {
         notifications.addErrorMessage(t('apiErrors.PASSWORD_MISMATCH'), true);
       } else if (error instanceof PasswordChangedElsewhereError) {
         notifications.addErrorMessage(t('common.errors.passwordChanged'), true);
@@ -206,11 +223,13 @@ const ChangePassword: React.FC = () => {
 
           {validationError.length > 0 && <div className="mt-2 text-sm text-red-600 dark:text-red-400">{validationError}</div>}
 
-          <button type="button" onClick={() => setShowAdvanced(!showAdvanced)} aria-expanded={showAdvanced} className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
-            {showAdvanced ? '\u25BE' : '\u25B8'} {t('app.loginSettings.advancedSettings')}
-          </button>
+          {!isGDriveMode && (
+            <button type="button" onClick={() => setShowAdvanced(!showAdvanced)} aria-expanded={showAdvanced} className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+              {showAdvanced ? '\u25BE' : '\u25B8'} {t('app.loginSettings.advancedSettings')}
+            </button>
+          )}
 
-          {showAdvanced && (
+          {!isGDriveMode && showAdvanced && (
             <label className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
               <input type="checkbox" className="mt-0.5 h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600" checked={rotateKeys} onChange={e => setRotateKeys(e.target.checked)} />
               <span>

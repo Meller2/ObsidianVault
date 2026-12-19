@@ -6,6 +6,10 @@ import android.security.NetworkSecurityPolicy
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import net.aliasvault.app.gdrive.GDriveAuthConfigStore
+import net.aliasvault.app.gdrive.GDriveAuthException
+import net.aliasvault.app.gdrive.GDriveHttpClient
+import net.aliasvault.app.gdrive.GDriveVaultBackend
 import net.aliasvault.app.utils.AppInfo
 import org.json.JSONArray
 import org.json.JSONObject
@@ -46,6 +50,9 @@ class WebApiService(private val context: Context) {
         private const val APP_INSTANCE_ID_KEY = "appInstanceId"
         private const val CUSTOM_PROXY_HEADERS_KEY = "customProxyHeaders"
         private const val DEFAULT_API_URL = AppInfo.DEFAULT_API_URL
+
+        /** Sentinel API URL indicating the vault is backed by Google Drive `appDataFolder`. */
+        const val GDRIVE_API_URL = GDriveVaultBackend.GDRIVE_API_URL
         private const val SHARED_PREFS_NAME = "aliasvault"
 
         /**
@@ -82,6 +89,13 @@ class WebApiService(private val context: Context) {
     }
 
     private val sharedPreferences = context.getSharedPreferences(SHARED_PREFS_NAME, Context.MODE_PRIVATE)
+    private val gdriveAuthStore by lazy { GDriveAuthConfigStore(context) }
+    private val gdriveBackend by lazy { GDriveVaultBackend(GDriveHttpClient(gdriveAuthStore), gdriveAuthStore) }
+
+    /**
+     * Whether the app is configured to sync directly with Google Drive `appDataFolder`.
+     */
+    fun isGDriveMode(): Boolean = getApiUrl() == GDRIVE_API_URL
 
     /**
      * Unique app instance ID for this app installation/Android user profile.
@@ -253,6 +267,7 @@ class WebApiService(private val context: Context) {
             .remove(ACCESS_TOKEN_KEY)
             .remove(REFRESH_TOKEN_KEY)
             .apply()
+        gdriveAuthStore.clearTokens()
     }
 
     // MARK: - HTTP Request Execution
@@ -274,6 +289,15 @@ class WebApiService(private val context: Context) {
         bodyBytes: ByteArray? = null,
         rawBinaryResponse: Boolean = false,
     ): WebApiResponse = withContext(Dispatchers.IO) {
+        if (isGDriveMode()) {
+            return@withContext try {
+                gdriveBackend.handleRequest(method, endpoint, body, bodyBytes, rawBinaryResponse)
+            } catch (e: GDriveAuthException) {
+                Log.w(TAG, "Google Drive auth required: ${e.message}")
+                WebApiResponse(401, "", emptyMap())
+            }
+        }
+
         val requestHeaders = headers.toMutableMap()
 
         // Add authorization header if authentication is required AND not already provided

@@ -3,6 +3,8 @@ import type { IKeyValueStore } from './KeyValueStore';
 import type { ILogger } from './Logger';
 import type { ISqliteEngine } from './SqliteEngine';
 import type { IRustCore } from '../rust/RustCoreBinding';
+import type { IGDriveAuthProvider } from '../storage/gdrive/GDriveAuthProvider';
+import type { GDriveVaultBackend } from '../storage/gdrive/GDriveVaultBackend';
 import type { TranslationKey } from '@aliasvault/i18n';
 
 /**
@@ -44,6 +46,16 @@ export interface IClientPlatform {
    * Extra headers to send with every API request, e.g. the custom proxy headers a self-hosted setup needs.
    */
   requestHeaders?(): Promise<Record<string, string>>;
+
+  /**
+   * Optional Google OAuth token provider used when syncing directly with Google Drive `appDataFolder`.
+   */
+  gdriveAuth?: IGDriveAuthProvider;
+
+  /**
+   * Optional Google Drive virtual vault backend overriding the default `GDriveHttpClient(gdriveAuth)` instance.
+   */
+  gdriveBackend?: GDriveVaultBackend;
 }
 
 let current: IClientPlatform | null = null;

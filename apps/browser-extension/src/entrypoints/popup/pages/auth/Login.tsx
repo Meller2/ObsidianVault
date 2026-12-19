@@ -364,6 +364,24 @@ const Login: React.FC = () => {
             <LoginServerInfo />
           </div>
 
+          <button
+            type="button"
+            id="gdrive-connect-button"
+            onClick={() => navigate('/gdrive-connect')}
+            className="w-full mb-4 py-2.5 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-primary-600 to-violet-600 hover:from-primary-500 hover:to-violet-500 shadow-md transition-all"
+          >
+            Подключить Google Диск
+          </button>
+
+          <div className="relative mb-4">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-200 dark:border-gray-700" />
+            </div>
+            <div className="relative flex justify-center text-xs">
+              <span className="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">или self-hosted сервер</span>
+            </div>
+          </div>
+
           {/* Error Message */}
           {error && <AlertMessage type="error" message={error} className="mb-4" />}
           {vaultError && <VaultErrorReport error={vaultError} />}

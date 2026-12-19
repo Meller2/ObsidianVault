@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppUnlockUtility } from '@/utils/AppUnlockUtility';
 import emitter from '@/utils/EventEmitter';
+import { isMobileGDriveMode } from '@/utils/gdrive/MobileGDriveAuth';
 
 import { usePaneRouter } from '@/hooks/layout/usePaneRouter';
 import { useScrollSelectedIntoScrollView } from '@/hooks/layout/useScrollSelectedIntoView';
@@ -56,7 +57,12 @@ export function SettingsScreen() : React.ReactNode {
   const [authMethodDisplay, setAuthMethodDisplay] = useState<string>('');
   const isSharingEnabled = hasCapability(CapabilityKeys.VaultSharing);
   const [isFirstLoad, setIsFirstLoad] = useMinDurationLoading(true, 100);
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
   const { isEnabled: isDeveloperToolsEnabled, refresh: refreshDeveloperTools } = useDeveloperToolsUnlock();
+
+  useEffect(() => {
+    void isMobileGDriveMode().then(setIsGDriveMode).catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     const sub = emitter.addListener('tabPress', (routeName: string) => {
@@ -311,6 +317,21 @@ export function SettingsScreen() : React.ReactNode {
           <SettingsRow testID="qr-scanner-link" icon={SETTINGS_ICONS.qrScanner} label={t('settings.qrScanner.scanningMessage')} {...rowProps('/(tabs)/settings/qr-scanner')} onPress={() => navigate(() => router.openDetail('/(tabs)/settings/qr-scanner'))} />
         </View>
 
+        {isGDriveMode && (
+          <>
+            <ThemedText style={styles.groupTitle}>Облачная синхронизация</ThemedText>
+            <View style={styles.groupSection}>
+              <SettingsRow
+                testID="google-drive-settings-link"
+                icon={SETTINGS_ICONS.storage}
+                label="Google Диск (appDataFolder)"
+                {...rowProps('/(tabs)/settings/google-drive')}
+                onPress={() => navigate(() => router.openDetail('/(tabs)/settings/google-drive'))}
+              />
+            </View>
+          </>
+        )}
+
         <ThemedText style={styles.groupTitle}>{t('settings.groups.autofill')}</ThemedText>
         <View style={styles.groupSection}>
           {Platform.OS === 'ios' && (
@@ -334,7 +355,7 @@ export function SettingsScreen() : React.ReactNode {
 
         <ThemedText style={styles.groupTitle}>{t('navigation.vault')}</ThemedText>
         <View style={styles.groupSection}>
-          {isSharingEnabled && (
+          {!isGDriveMode && isSharingEnabled && (
             <>
               <SettingsRow testID="folder-sharing-link" icon={SETTINGS_ICONS.sharing} label={sharingText.folderSharingTitle} {...rowProps('/(tabs)/settings/sharing')} onPress={() => router.openDetail('/(tabs)/settings/sharing')} />
               <View style={styles.separator} />

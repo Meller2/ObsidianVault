@@ -1,3 +1,4 @@
+import { WebApiService } from '@aliasvault/client/api/WebApiService';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -68,7 +69,12 @@ const BottomNav: React.FC<BottomNavProps> = ({ scrollRef }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [currentTab, setCurrentTab] = useState<TabName>('items');
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
   const isDefaultPasswordManagerReminderShown = useDefaultPasswordManagerReminder();
+
+  useEffect(() => {
+    void new WebApiService().isGDriveMode().then(setIsGDriveMode);
+  }, []);
 
   // Add effect to update currentTab based on route
   useEffect(() => {
@@ -101,7 +107,7 @@ const BottomNav: React.FC<BottomNavProps> = ({ scrollRef }) => {
   };
 
   // Auth pages that don't show bottom navigation but still show header
-  const authPages = ['/', '/login', '/logged-out-settings', '/server-settings', '/server-settings/advanced', '/unlock', '/upgrade'];
+  const authPages = ['/', '/login', '/gdrive-connect', '/logged-out-settings', '/server-settings', '/server-settings/advanced', '/unlock', '/upgrade'];
   const isAuthPage = authPages.includes(location.pathname);
 
   if (isAuthPage) {
@@ -123,27 +129,29 @@ const BottomNav: React.FC<BottomNavProps> = ({ scrollRef }) => {
         <button
           onClick={() => handleTabChange('items')}
           id="nav-vault"
-          className={`flex flex-col items-center justify-center w-1/3 h-full ${
+          className={`flex flex-col items-center justify-center ${isGDriveMode ? 'w-1/2' : 'w-1/3'} h-full ${
             currentTab === 'items' ? 'text-primary-600 dark:text-primary-500' : 'text-gray-500 dark:text-gray-400'
           }`}
         >
           <Icon name="archive" className="w-6 h-6" />
           <span className="text-sm mt-1">{t('navigation.vault')}</span>
         </button>
-        <button
-          onClick={() => handleTabChange('emails')}
-          id="nav-emails"
-          className={`flex flex-col items-center justify-center w-1/3 h-full ${
-            currentTab === 'emails' ? 'text-primary-600 dark:text-primary-500' : 'text-gray-500 dark:text-gray-400'
-          }`}
-        >
-          <Icon name="mail" className="w-6 h-6" />
-          <span className="text-sm mt-1">{t('emails.title')}</span>
-        </button>
+        {!isGDriveMode && (
+          <button
+            onClick={() => handleTabChange('emails')}
+            id="nav-emails"
+            className={`flex flex-col items-center justify-center w-1/3 h-full ${
+              currentTab === 'emails' ? 'text-primary-600 dark:text-primary-500' : 'text-gray-500 dark:text-gray-400'
+            }`}
+          >
+            <Icon name="mail" className="w-6 h-6" />
+            <span className="text-sm mt-1">{t('emails.title')}</span>
+          </button>
+        )}
         <button
           onClick={() => handleTabChange('settings')}
           id="nav-settings"
-          className={`flex flex-col items-center justify-center w-1/3 h-full ${
+          className={`flex flex-col items-center justify-center ${isGDriveMode ? 'w-1/2' : 'w-1/3'} h-full ${
             currentTab === 'settings' ? 'text-primary-600 dark:text-primary-500' : 'text-gray-500 dark:text-gray-400'
           }`}
         >

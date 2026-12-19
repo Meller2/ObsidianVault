@@ -11,6 +11,7 @@ import { useApp } from '@/entrypoints/popup/context/AppContext';
 import { useHeaderButtons } from '@/entrypoints/popup/context/HeaderButtonsContext';
 import { useLoading } from '@/entrypoints/popup/context/LoadingContext';
 import { NavigationProvider } from '@/entrypoints/popup/context/NavigationContext';
+import GDriveConnect from '@/entrypoints/popup/pages/auth/GDriveConnect';
 import LoggedOutSettings from '@/entrypoints/popup/pages/auth/LoggedOutSettings';
 import Login from '@/entrypoints/popup/pages/auth/Login';
 import ServerAdvancedSettings from '@/entrypoints/popup/pages/auth/ServerAdvancedSettings';
@@ -38,6 +39,7 @@ import AutoLockSettings from '@/entrypoints/popup/pages/settings/AutoLockSetting
 import ClipboardSettings from '@/entrypoints/popup/pages/settings/ClipboardSettings';
 import ContextMenuSettings from '@/entrypoints/popup/pages/settings/ContextMenuSettings';
 import FolderSharingSettings from '@/entrypoints/popup/pages/settings/FolderSharingSettings';
+import GoogleDriveSettings from '@/entrypoints/popup/pages/settings/GoogleDriveSettings';
 import IdentityGeneratorSettings from '@/entrypoints/popup/pages/settings/IdentityGeneratorSettings';
 import ImportExportSettings from '@/entrypoints/popup/pages/settings/ImportExportSettings';
 import LanguageRegionSettings from '@/entrypoints/popup/pages/settings/LanguageRegionSettings';
@@ -201,6 +203,7 @@ const App: React.FC = () => {
     { path: '/', element: <Index />, showBackButton: false },
     { path: '/reinitialize', element: <Reinitialize />, showBackButton: false },
     { path: '/login', element: <Login />, showBackButton: false, layout: LayoutType.AUTH },
+    { path: '/gdrive-connect', element: <GDriveConnect />, showBackButton: true, title: 'Google Диск', layout: LayoutType.AUTH },
     { path: '/unlock', element: <Unlock />, showBackButton: false, layout: LayoutType.AUTH },
     { path: '/upgrade', element: <Upgrade />, showBackButton: false },
     { path: '/logged-out-settings', element: <LoggedOutSettings />, showBackButton: true, title: t('common.settings') },
@@ -221,6 +224,7 @@ const App: React.FC = () => {
     { path: '/emails', element: <EmailsList />, showBackButton: false },
     { path: '/emails/:id', element: <EmailDetails />, showBackButton: true, title: t('emails.title') },
     { path: '/settings', element: <Settings />, showBackButton: false },
+    { path: '/settings/google-drive', element: <GoogleDriveSettings />, showBackButton: true, title: 'Google Диск' },
     { path: '/settings/unlock-method', element: <VaultUnlockSettings />, showBackButton: true, title: t('common.settings') },
     { path: '/settings/security', element: <SecuritySettings />, showBackButton: true, title: t('common.settings') },
     { path: '/settings/security/change-password', element: <ChangePasswordSettings />, showBackButton: true, title: t('common.settings') },

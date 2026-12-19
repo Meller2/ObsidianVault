@@ -9,6 +9,7 @@ import wasmUrl from '@aliasvault/client/wasm/aliasvault_core_bg.wasm?url';
 
 import i18n from '@/i18n/i18n';
 import { WebKeyValueStore } from '@/platform/WebKeyValueStore';
+import { webGDriveAuthProvider } from '@/services/WebGDriveAuthProvider';
 import { devError, devLog, devWarn } from '@/utils/DevLogger';
 
 import type { TranslationKey } from '@aliasvault/i18n';
@@ -35,6 +36,7 @@ export const webPlatform: IClientPlatform = {
   },
   rustCore,
   sqlite: createRustSqliteEngine(rustCore),
+  gdriveAuth: webGDriveAuthProvider,
   /**
    * Translate a shared message through the app's i18n.
    */

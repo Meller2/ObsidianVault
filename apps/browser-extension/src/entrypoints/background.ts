@@ -4,7 +4,7 @@
 
 import '@/platform/ClientServices';
 
-import { broadcastVaultUnlocked, handleAwaitPendingAuth, handleLoginWithMobile, handleLoginWithPassword, handleLoginWithTwoFactor, handleUnlockWithPassword, handleUnlockWithPin } from '@/entrypoints/background/AuthHandler';
+import { broadcastVaultUnlocked, handleAwaitPendingAuth, handleGDriveSignIn, handleLoginWithMobile, handleLoginWithPassword, handleLoginWithTwoFactor, handleUnlockWithPassword, handleUnlockWithPin } from '@/entrypoints/background/AuthHandler';
 import { clearApprovedCardFill, handleGetApprovedCardFill, handleGetCardFillPrompt, handleRequestCardFill, handleResolveCardFillPrompt } from '@/entrypoints/background/AutofillCardHandler';
 import { handleGetIdentityFill, handleGetIdentityItems, handleHasIdentityItems } from '@/entrypoints/background/AutofillIdentityHandler';
 import { handleGenerateTotpCode, handleGetAutofillCredential, handleGetFilteredItems, handleGetItemsWithTotp, handleGetSearchItems, handleGetTotpCodes, handleSearchItemsWithTotp, type AutofillSender } from '@/entrypoints/background/AutofillLoginHandler';
@@ -324,6 +324,7 @@ export default defineBackground({
     onExtensionPageMessage('AUTH_STORE_UNLOCK_KEY_DERIVATION_PARAMS', ({ data }) => handleStoreUnlockKeyDerivationParams(data));
 
     // Login and unlock run in the background so they complete when the popup closes mid-flow.
+    onExtensionPageMessage('AUTH_GDRIVE_SIGN_IN', ({ data }) => handleGDriveSignIn(data));
     onExtensionPageMessage('AUTH_LOGIN', ({ data }) => handleLoginWithPassword(data));
     onExtensionPageMessage('AUTH_LOGIN_TWO_FACTOR', ({ data }) => handleLoginWithTwoFactor(data));
     onExtensionPageMessage('AUTH_LOGIN_MOBILE', ({ data }) => handleLoginWithMobile(data));

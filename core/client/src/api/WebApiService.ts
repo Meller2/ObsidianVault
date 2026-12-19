@@ -14,8 +14,12 @@ import { RequestTimeoutError } from './errors/RequestTimeoutError';
 import { ServerUpdateRequiredError } from './errors/ServerUpdateRequiredError';
 import { logoutEventEmitter } from './LogoutEventEmitter';
 
+import type { IGDriveAuthProvider } from '../storage/gdrive/GDriveAuthProvider';
+import type { GDriveVaultBackend } from '../storage/gdrive/GDriveVaultBackend';
 import type { LogoutReason } from '../sync/VaultSyncEngine';
 import type { AuthLogModel, AuthLogsResponse, RefreshToken, SessionsResponse, StatusResponseV2 } from '@aliasvault/models/webapi';
+
+const GDRIVE_API_URL: string = 'gdrive://appDataFolder';
 
 type RequestInit = globalThis.RequestInit;
 
@@ -131,7 +135,75 @@ export class WebApiService {
    */
   public async isSelfHosted(): Promise<boolean> {
     const apiUrl = await this.getApiUrl();
-    return apiUrl !== AppInfo.DEFAULT_API_URL;
+    return apiUrl !== AppInfo.DEFAULT_API_URL && apiUrl !== GDRIVE_API_URL;
+  }
+
+  /**
+   * Check if the client is configured to use the serverless Google Drive `appDataFolder` backend.
+   */
+  public async isGDriveMode(): Promise<boolean> {
+    return (await this.getApiUrl()) === GDRIVE_API_URL;
+  }
+
+  private cachedGDriveAuth: IGDriveAuthProvider | null = null;
+  private cachedGDriveBackend: GDriveVaultBackend | null = null;
+
+  /**
+   * Resolve the active Google Drive virtual vault backend for the registered platform.
+   */
+  private async getGDriveBackend(): Promise<GDriveVaultBackend> {
+    const platform = getPlatform();
+    if (platform.gdriveBackend) {
+      return platform.gdriveBackend;
+    }
+    if (!platform.gdriveAuth) {
+      throw new ApiAuthError('Google Drive backend is not configured on this platform');
+    }
+    if (!this.cachedGDriveBackend || this.cachedGDriveAuth !== platform.gdriveAuth) {
+      const [{ GDriveHttpClient }, { GDriveVaultBackend: Backend }] = await Promise.all([
+        import('../storage/gdrive/GDriveHttpClient'),
+        import('../storage/gdrive/GDriveVaultBackend'),
+      ]);
+      this.cachedGDriveAuth = platform.gdriveAuth;
+      this.cachedGDriveBackend = new Backend(new GDriveHttpClient(platform.gdriveAuth));
+    }
+    return this.cachedGDriveBackend;
+  }
+
+  /**
+   * Convert a virtual backend response into a standard Fetch `Response`.
+   */
+  private static toResponse(engineResponse: EngineHttpResponse): Response {
+    const isNullBodyStatus = engineResponse.status === 204 || engineResponse.status === 205 || engineResponse.status === 304;
+    if (isNullBodyStatus) {
+      return new Response(null, { status: engineResponse.status });
+    }
+    if (engineResponse.bytes) {
+      return new Response(engineResponse.bytes as Uint8Array<ArrayBuffer>, {
+        status: engineResponse.status,
+        headers: { 'Content-Type': 'application/octet-stream' },
+      });
+    }
+    return new Response(engineResponse.body, {
+      status: engineResponse.status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  /**
+   * Normalize a `RequestInit.body` into the `string | Uint8Array | undefined` shape accepted by `GDriveVaultBackend`.
+   */
+  private static normalizeBody(body: BodyInit | null | undefined): string | Uint8Array | undefined {
+    if (typeof body === 'string') {
+      return body;
+    }
+    if (body instanceof Uint8Array) {
+      return body;
+    }
+    if (body instanceof ArrayBuffer) {
+      return new Uint8Array(body);
+    }
+    return undefined;
   }
 
   /**
@@ -145,6 +217,24 @@ export class WebApiService {
     parseJson: boolean = true,
     throwOnError: boolean = true
   ): Promise<T> {
+    if (await this.isGDriveMode()) {
+      const backend = await this.getGDriveBackend();
+      const engineResponse = await backend.handleRequest(
+        options.method ?? 'GET',
+        endpoint,
+        WebApiService.normalizeBody(options.body),
+        false
+      );
+      if (engineResponse.status === 401) {
+        throw new ApiAuthError('Google Drive authentication required');
+      }
+      const gdriveResponse = WebApiService.toResponse(engineResponse);
+      if (!gdriveResponse.ok && throwOnError) {
+        throw await ApiRequestError.fromResponse(gdriveResponse, GDRIVE_API_URL);
+      }
+      return parseJson ? gdriveResponse.json() : gdriveResponse as unknown as T;
+    }
+
     const headers = new Headers(options.headers ?? {});
 
     // Add authorization header if we have an access token
@@ -207,6 +297,17 @@ export class WebApiService {
     endpoint: string,
     options: RequestInit = {}
   ): Promise<Response> {
+    if (await this.isGDriveMode()) {
+      const backend = await this.getGDriveBackend();
+      const engineResponse = await backend.handleRequest(
+        options.method ?? 'GET',
+        endpoint,
+        WebApiService.normalizeBody(options.body),
+        false
+      );
+      return WebApiService.toResponse(engineResponse);
+    }
+
     const url = await this.resolveUrl(endpoint);
     const headers = new Headers(options.headers ?? {});
     return this.performFetch(url, endpoint, { ...options, headers }, this.isLargeTransfer(endpoint, headers));
@@ -216,6 +317,19 @@ export class WebApiService {
    * Run a request on behalf of the Rust sync engine.
    */
   public async engineRequest(method: string, path: string, body: string | Uint8Array | undefined, requiresAuth: boolean, largeTransfer: boolean, binaryResponse = false): Promise<EngineHttpResponse> {
+    if (await this.isGDriveMode()) {
+      try {
+        const backend = await this.getGDriveBackend();
+        return await backend.handleRequest(method, path, body, binaryResponse);
+      } catch (error) {
+        if (error instanceof ApiAuthError) {
+          logoutEventEmitter.emit('common.errors.sessionExpired');
+          return { status: 401, body: '' };
+        }
+        throw error;
+      }
+    }
+
     const url = await this.resolveUrl(path);
     const headers = new Headers({ Accept: binaryResponse ? 'application/octet-stream' : 'application/json' });
     if (body !== undefined) {

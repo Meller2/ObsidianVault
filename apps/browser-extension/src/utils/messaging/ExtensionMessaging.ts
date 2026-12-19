@@ -67,6 +67,7 @@ export interface IExtensionMessageProtocol {
   AUTH_GET_STATUS(): { isLoggedIn: boolean; isVaultLocked: boolean; requiresLegacySqliteBlobMigration: boolean; requiresManifestMigration: boolean; error?: string };
   AUTH_GET_TWO_FACTOR_STATE(): TwoFactorPrompt | null;
   AUTH_GET_UNLOCK_KEY_DERIVATION_PARAMS(): UnlockKeyDerivationParams | null;
+  AUTH_GDRIVE_SIGN_IN(data: { clientId?: string }): { success: boolean; email?: string; error?: string };
   AUTH_LOGIN(data: { username: string; password: string; rememberMe: boolean }): BackgroundAuthResult;
   AUTH_LOGIN_MOBILE(data: MobileLoginResult): BackgroundAuthResult;
   AUTH_LOGIN_TWO_FACTOR(data: { code: string }): BackgroundAuthResult;

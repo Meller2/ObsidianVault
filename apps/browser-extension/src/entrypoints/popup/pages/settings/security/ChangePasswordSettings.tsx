@@ -1,5 +1,7 @@
 import { apiErrorMessage } from '@aliasvault/client/api/errors/ApiErrorMessage';
+import { AppErrorCode, extractErrorCode } from '@aliasvault/client/api/errors/AppErrorCodes';
 import { IncorrectPasswordError, MasterPasswordService, PasswordChangedElsewhereError } from '@aliasvault/client/auth/MasterPasswordService';
+import { VaultKeyService } from '@aliasvault/client/auth/VaultKeyService';
 import { SETTINGS_ICONS } from '@aliasvault/client/settings/SettingsIcons';
 import { MIN_ACCEPTED_PASSWORD_LENGTH } from '@aliasvault/client/utilities/PasswordStrength';
 import React, { useEffect, useState } from 'react';
@@ -17,6 +19,7 @@ import { useWebApi } from '@/entrypoints/popup/context/WebApiContext';
 import { useVaultSync } from '@/entrypoints/popup/hooks/useVaultSync';
 
 import { logFailure } from '@/utils/Diagnostics';
+import { createExtensionGDriveBackend } from '@/utils/gdrive/ExtensionGDriveAuthProvider';
 
 type PasswordInputProps = {
   id: string;
@@ -91,7 +94,7 @@ const ChangePasswordSettings: React.FC = () => {
    * @param err - the error thrown by the change flow
    */
   const errorMessage = (err: unknown): string => {
-    if (err instanceof IncorrectPasswordError) {
+    if (err instanceof IncorrectPasswordError || (err instanceof Error && extractErrorCode(err.message) === AppErrorCode.UNLOCK_KEY_REJECTED)) {
       return t('common.errors.wrongPassword');
     }
     if (err instanceof PasswordChangedElsewhereError) {
@@ -124,6 +127,15 @@ const ChangePasswordSettings: React.FC = () => {
 
     try {
       showLoading();
+      if (await webApi.isGDriveMode()) {
+        const result = await createExtensionGDriveBackend().changeMasterPassword(currentPassword, newPassword);
+        await VaultKeyService.persistNewAccountKey(result.newEncryptedAccountKey, result.derivationParams, result.accountKey);
+        setCurrentPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
+        setSuccess(t('settings.securitySettings.changePassword.passwordChangedSuccessfully'));
+        return;
+      }
       // The PIN protects the Account Key, which a password change leaves as it is, so PIN unlock keeps working.
       await MasterPasswordService.changePassword(webApi, currentPassword, newPassword);
       setCurrentPassword('');

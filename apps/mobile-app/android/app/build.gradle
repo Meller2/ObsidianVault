@@ -264,6 +264,8 @@ dependencies {
     testImplementation 'org.junit.vintage:junit-vintage-engine:5.9.2'
     // Gradle 9 no longer puts the JUnit Platform launcher on the test runtime classpath itself.
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.9.2'
+    // Real org.json implementation for plain JVM unit tests (android.jar only has stubs).
+    testImplementation 'org.json:json:20240303'
 
     def isGifEnabled = (findProperty('expo.gif.enabled') ?: "") == "true";
     def isWebpEnabled = (findProperty('expo.webp.enabled') ?: "") == "true";

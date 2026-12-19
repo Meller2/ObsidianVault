@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import AuthLayout from '@/layouts/AuthLayout';
 import MainLayout from '@/layouts/MainLayout';
 import ForgotPassword from '@/pages/auth/ForgotPassword';
+import GDriveConnect from '@/pages/auth/GDriveConnect';
 import Login from '@/pages/auth/Login';
 import Logout from '@/pages/auth/Logout';
 import Setup from '@/pages/auth/Setup';
@@ -18,6 +19,7 @@ import ItemView from '@/pages/items/View';
 import NotFound from '@/pages/NotFound';
 import AppsSettings from '@/pages/settings/Apps';
 import FolderSharingSettings from '@/pages/settings/FolderSharing';
+import GoogleDriveSettings from '@/pages/settings/GoogleDriveSettings';
 import IdentityGeneratorSettings from '@/pages/settings/IdentityGenerator';
 import ImportExport from '@/pages/settings/importexport/ImportExport';
 import ResetVault from '@/pages/settings/importexport/ResetVault';
@@ -44,6 +46,7 @@ const App: React.FC = () => (
     <Routes>
       {/* Unauthenticated pages */}
       <Route path="/user/start" element={<Start />} />
+      <Route path="/user/gdrive" element={<GDriveConnect />} />
       <Route path="/user/logout" element={<Logout />} />
       <Route element={<AuthLayout />}>
         <Route path="/user/login" element={<Login />} />
@@ -68,6 +71,7 @@ const App: React.FC = () => (
         <Route path="/emails" element={<EmailsHome />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/settings" element={<SettingsOverview />} />
+        <Route path="/settings/google-drive" element={<GoogleDriveSettings />} />
         <Route path="/settings/language-region" element={<LanguageRegionSettings />} />
         <Route path="/settings/sharing" element={<FolderSharingSettings />} />
         <Route path="/settings/password-generator" element={<PasswordGeneratorSettings />} />

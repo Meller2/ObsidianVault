@@ -1,11 +1,12 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { router } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
 import emitter from '@/utils/EventEmitter';
+import { isMobileGDriveMode } from '@/utils/gdrive/MobileGDriveAuth';
 
 import { useIsTabBarHidden } from '@/hooks/layout/useBottomBar';
 import { useIsTwoPaneEnabled } from '@/hooks/layout/useTwoPane';
@@ -28,6 +29,11 @@ export default function TabLayout() : React.ReactNode {
 
   useForegroundSync();
   const twoPaneEnabled = useIsTwoPaneEnabled();
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
+
+  useEffect(() => {
+    void isMobileGDriveMode().then(setIsGDriveMode).catch(() => undefined);
+  }, []);
 
   // Check if user is authenticated and database is available
   const isFullyInitialized = authContext.isInitialized && dbContext.dbInitialized;
@@ -81,7 +87,7 @@ export default function TabLayout() : React.ReactNode {
         <NativeTabs.Trigger.Icon sf="archivebox.fill" src={<NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="archive" />} />
         <NativeTabs.Trigger.Label>{t('navigation.vault')}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="emails" testID="tab-emails">
+      <NativeTabs.Trigger name="emails" testID="tab-emails" hidden={isGDriveMode}>
         <NativeTabs.Trigger.Icon sf="envelope.fill" src={<NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="mail" />} />
         <NativeTabs.Trigger.Label>{t('emails.title')}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>

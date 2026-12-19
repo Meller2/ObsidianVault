@@ -1,7 +1,7 @@
 import { SETTINGS_ICONS, type SettingsIconName } from '@aliasvault/client/settings/SettingsIcons';
 import { sharingText } from '@aliasvault/client/sharing/SharingView';
 import { CapabilityKeys } from '@aliasvault/models/webapi';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
@@ -11,6 +11,7 @@ import PageHeader from '@/components/shared/PageHeader';
 import { useAccountReminders } from '@/context/AccountReminderContext';
 import { useAuth } from '@/context/AuthContext';
 import { useCapabilities } from '@/context/CapabilityContext';
+import { useWebApi } from '@/context/WebApiContext';
 import { useConfirmLogout } from '@/hooks/useConfirmLogout';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
@@ -73,24 +74,37 @@ const Group: React.FC<{ group: SettingsGroup; className?: string }> = ({ group, 
 const Settings: React.FC = () => {
   const { t } = useTranslation();
   const { username } = useAuth();
+  const webApi = useWebApi();
   const hasCapability = useCapabilities();
   const confirmLogout = useConfirmLogout();
   const { reminders } = useAccountReminders();
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
+
+  useEffect(() => {
+    void webApi.isGDriveMode().then(setIsGDriveMode);
+  }, [webApi]);
 
   usePageTitle(t('common.settings'));
+
+  const syncGroup: SettingsGroup | null = isGDriveMode ? {
+    title: 'Облачная синхронизация',
+    rows: [
+      { to: '/settings/google-drive', label: 'Google Диск (appDataFolder)', description: 'Управление OAuth Client ID, статусом подключения и ручной синхронизацией сейфа.', icon: 'storage' },
+    ],
+  } : null;
 
   const security: SettingsGroup = {
     title: t('settings.security'),
     rows: [
       { to: '/settings/security/change-password', label: t('settings.securitySettings.changeMasterPassword'), description: t('settings.securitySettings.changePassword.description'), icon: 'changePassword' },
-      { to: '/settings/two-factor', label: t('common.twoFactorAuthentication'), description: t('settings.securitySettings.enable2fa.pageDescription'), icon: 'twoFactor', reminder: reminders.enableTwoFactor },
+      ...(!isGDriveMode ? [{ to: '/settings/two-factor', label: t('common.twoFactorAuthentication'), description: t('settings.securitySettings.enable2fa.pageDescription'), icon: 'twoFactor' as const, reminder: reminders.enableTwoFactor }] : []),
       { to: '/settings/security/vault-unlock', label: t('settings.vaultUnlock'), description: t('settings.vaultUnlockSettings.description'), icon: 'vaultUnlock' },
       { to: '/settings/security/auto-lock', label: t('settings.autoLock'), description: t('settings.autoLockTimeoutDescription'), icon: 'autoLock' },
       { to: '/settings/security/clipboard', label: t('settings.clipboardClear'), description: t('settings.clipboardClearDescription'), icon: 'clipboard' },
-      { to: '/settings/sessions', label: t('settings.sessionsAndLogs'), description: t('settings.sessionsAndLogsDescription'), icon: 'sessions' },
+      ...(!isGDriveMode ? [{ to: '/settings/sessions', label: t('settings.sessionsAndLogs'), description: t('settings.sessionsAndLogsDescription'), icon: 'sessions' as const }] : []),
     ],
   };
-  const account: SettingsGroup = {
+  const account: SettingsGroup | null = isGDriveMode ? null : {
     rows: [
       { to: '/settings/security/change-username', label: t('settings.securitySettings.changeUsername.title'), description: t('settings.securitySettings.changeUsername.description'), icon: 'changeUsername' },
       { to: '/settings/security/delete-account', label: t('settings.securitySettings.deleteAccount.deleteAccount'), description: t('settings.securitySettings.deleteAccountSection.description'), icon: 'deleteAccount', danger: true },
@@ -106,7 +120,7 @@ const Settings: React.FC = () => {
   const vault: SettingsGroup = {
     title: t('navigation.vault'),
     rows: [
-      ...(hasCapability(CapabilityKeys.VaultSharing) ? [{ to: '/settings/sharing', label: sharingText.folderSharingTitle, description: sharingText.folderSharingDescription, icon: 'sharing' as const }] : []),
+      ...(!isGDriveMode && hasCapability(CapabilityKeys.VaultSharing) ? [{ to: '/settings/sharing', label: sharingText.folderSharingTitle, description: sharingText.folderSharingDescription, icon: 'sharing' as const }] : []),
       { to: '/settings/import-export', label: t('settings.importExport'), description: t('importExport.pageDescription'), icon: 'importExport' },
       { to: '/settings/storage-insights', label: t('settings.storageInsights.title'), description: t('settings.storageInsights.pageDescription'), icon: 'storage' },
     ],
@@ -145,11 +159,14 @@ const Settings: React.FC = () => {
             </div>
           </section>
           <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[auto_1fr] gap-4 items-start">
-            <Group group={security} className="md:col-start-1 md:row-start-1" />
+            <div className="space-y-4 md:col-start-1 md:row-start-1">
+              {syncGroup && <Group group={syncGroup} />}
+              <Group group={security} />
+            </div>
             <div className="space-y-4 md:col-start-2 md:row-start-1 md:row-span-2">
               {preferences.map((group) => <Group key={group.title} group={group} />)}
             </div>
-            <Group group={account} className="md:col-start-1 md:row-start-2" />
+            {account && <Group group={account} className="md:col-start-1 md:row-start-2" />}
           </div>
         </div>
       </PageContent>

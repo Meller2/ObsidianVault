@@ -23,6 +23,8 @@ import { useLoading } from '@/context/LoadingContext';
 import { useNotifications } from '@/context/NotificationContext';
 import { useWebApi } from '@/context/WebApiContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { createWebGDriveBackend, webGDriveAuthProvider } from '@/services/WebGDriveAuthProvider';
+import { cacheGDriveKeyChain } from '@/services/WebGDriveSession';
 import { focusWhenVisible } from '@/utils/FocusWhenVisible';
 import { WebAuthnNotSupportedError, WebAuthnService } from '@/utils/WebAuthnService';
 import { vaultStore } from '@/vault/VaultStore';
@@ -49,6 +51,8 @@ const Unlock: React.FC = () => {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
   const [showMobileUnlockModal, setShowMobileUnlockModal] = useState(false);
+  const [isGDriveMode, setIsGDriveMode] = useState(false);
+  const [gdriveNeedsReconnect, setGdriveNeedsReconnect] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const hasInitialized = useRef(false);
 
@@ -95,17 +99,33 @@ const Unlock: React.FC = () => {
       }
 
       try {
-        const status = await webApi.getStatus();
-        if (status.serverVersion === '0.0.0') {
-          await dbContext.setIsOffline(true);
-        } else {
-          const statusError = webApi.validateStatusResponse(status);
-          if (statusError !== null) {
-            await auth.logout({ errorMessage: t(logoutReasonKey(statusError)) });
-            navigate('/user/login', { replace: true });
-            return;
+        const gdrive = await webApi.isGDriveMode();
+        setIsGDriveMode(gdrive);
+        if (gdrive) {
+          let token = await webGDriveAuthProvider.getAccessToken();
+          if (!token) {
+            token = await webGDriveAuthProvider.refreshAccessToken();
           }
-          await dbContext.setIsOffline(false);
+          if (!token) {
+            await dbContext.setIsOffline(true);
+            setGdriveNeedsReconnect(true);
+          } else {
+            await dbContext.setIsOffline(false);
+            setGdriveNeedsReconnect(false);
+          }
+        } else {
+          const status = await webApi.getStatus();
+          if (status.serverVersion === '0.0.0') {
+            await dbContext.setIsOffline(true);
+          } else {
+            const statusError = webApi.validateStatusResponse(status);
+            if (statusError !== null) {
+              await auth.logout({ errorMessage: t(logoutReasonKey(statusError)) });
+              navigate('/user/login', { replace: true });
+              return;
+            }
+            await dbContext.setIsOffline(false);
+          }
         }
       } catch (err) {
         if (err instanceof ClientUpgradeRequiredError) {
@@ -157,8 +177,23 @@ const Unlock: React.FC = () => {
     setErrors([]);
 
     try {
-      // Throws an unlock-key-rejected (E-206) error on a wrong password.
-      const accountKey = await UnlockService.unlockWithPassword(password, { online: !dbContext.getIsOffline(), webApi, username });
+      let accountKey: string;
+      if (isGDriveMode) {
+        try {
+          accountKey = await UnlockService.verifyPasswordOffline(password);
+        } catch (offlineErr) {
+          if (offlineErr instanceof MissingDerivationParamsError) {
+            const session = await createWebGDriveBackend().unlockRemoteVault(password);
+            await cacheGDriveKeyChain(session);
+            accountKey = session.accountKey;
+          } else {
+            throw offlineErr;
+          }
+        }
+      } else {
+        // Throws an unlock-key-rejected (E-206) error on a wrong password.
+        accountKey = await UnlockService.unlockWithPassword(password, { online: !dbContext.getIsOffline(), webApi, username });
+      }
       await vaultStore.storeAccountKey(accountKey);
       navigate('/sync', { replace: true });
     } catch (caught) {
@@ -290,7 +325,26 @@ const Unlock: React.FC = () => {
         </>
       )}
 
-      {!dbContext.isOffline && (
+      {isGDriveMode && gdriveNeedsReconnect && (
+        <button
+          type="button"
+          onClick={() => {
+            void webGDriveAuthProvider.signInInteractive()
+              .then(async () => {
+                setGdriveNeedsReconnect(false);
+                await dbContext.setIsOffline(false);
+              })
+              .catch((err: unknown) => {
+                setErrors([err instanceof Error ? err.message : 'Не удалось переподключить Google Диск.']);
+              });
+          }}
+          className="w-full mt-4 py-2.5 px-4 rounded-xl text-sm font-medium border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 hover:bg-amber-500/20 transition-colors"
+        >
+          Переподключить Google Диск
+        </button>
+      )}
+
+      {!dbContext.isOffline && !isGDriveMode && (
         <Button id="mobile-unlock-button" onClick={() => setShowMobileUnlockModal(true)} color="outline" size="lg" display="flex" additionalClasses="hidden md:flex w-full mt-4">
           <Icon name="device-mobile" className="w-5 h-5" />
           {t('auth.unlockPage.unlockWithMobileButton')}

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDb } from '@/context/DbContext';
 import { useWebApi } from '@/context/WebApiContext';
+import { webGDriveAuthProvider } from '@/services/WebGDriveAuthProvider';
 import { removeLocalPreference } from '@/utils/LocalPreferences';
 import { LocalPreferenceKeys, StorageKeys } from '@/utils/StorageKeys';
 import { WebAuthnService } from '@/utils/WebAuthnService';
@@ -112,6 +113,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.error('Error revoking tokens during logout:', error);
       }
       if (options.userInitiated) {
+        if (await webApi.isGDriveMode()) {
+          await webGDriveAuthProvider.signOut();
+        }
         await vaultStore.clearVaultData();
         removeLocalPreference(LocalPreferenceKeys.RETURN_URL);
         setUsername(null);

@@ -10,6 +10,7 @@ import { createWasmRustCore } from '@aliasvault/client/rust/WasmRustCore';
 
 import { StorageKeys } from '@/utils/constants/storageKeys';
 import { devError, devLog, devWarn } from '@/utils/devLogger/DevLogger';
+import { extensionGDriveAuthProvider } from '@/utils/gdrive/ExtensionGDriveAuthProvider';
 
 import { t } from '@/i18n/StandaloneI18n';
 
@@ -92,6 +93,7 @@ export const extensionPlatform: IClientPlatform = {
   },
   rustCore,
   sqlite: createRustSqliteEngine(rustCore),
+  gdriveAuth: extensionGDriveAuthProvider,
   /**
    * Translate a shared message through the extension's i18n.
    */
