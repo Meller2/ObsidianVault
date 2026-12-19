@@ -7,7 +7,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useState, useEffect, useRef } from 'react';
-import { StyleSheet, View, Text, TextInput, ActivityIndicator, Animated, ScrollView, KeyboardAvoidingView, Platform, Dimensions } from 'react-native';
+import { StyleSheet, View, Text, TextInput, ActivityIndicator, Animated, ScrollView, KeyboardAvoidingView, Platform, Dimensions, Image } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApiUrl } from '@/utils/ApiUrlUtility';
@@ -18,7 +18,6 @@ import { useColors } from '@/hooks/useColorScheme';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useVaultSync } from '@/hooks/useVaultSync';
 
-import Logo from '@/assets/images/logo.svg';
 import LoadingIndicator from '@/components/LoadingIndicator';
 import { ThemedView } from '@/components/themed/ThemedView';
 import { InAppBrowserView } from '@/components/ui/InAppBrowserView';
@@ -651,13 +650,17 @@ export default function LoginScreen() : React.ReactNode {
                 opacity: logoOpacity,
                 transform: [{ scale: logoScale }],
               }}>
-                <Logo width={80} height={80} />
+                <Image
+                  source={require('@/assets/images/adaptive-icon.png')}
+                  style={{ width: 112, height: 112 }}
+                  resizeMode="contain"
+                />
               </Animated.View>
               <Animated.Text style={[styles.appName, {
                 opacity: titleOpacity,
                 transform: [{ translateY: titleTranslateY }],
               }]}>
-                {t('app.appName')}
+                ObsidianVault
               </Animated.Text>
             </View>
           </View>

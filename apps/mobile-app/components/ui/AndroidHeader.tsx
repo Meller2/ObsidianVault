@@ -1,9 +1,8 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { View, StyleSheet, Pressable } from 'react-native';
+import { View, StyleSheet, Pressable, Image } from 'react-native';
 
 import { useColors } from '@/hooks/useColorScheme';
 
-import Logo from '@/assets/images/logo.svg';
 import { ThemedText } from '@/components/themed/ThemedText';
 
 type HeaderButton = {
@@ -99,7 +98,11 @@ export function AndroidHeader({ title, headerButtons = [], onTitlePress, isDropd
           />
         </Pressable>
       )}
-      <Logo width={40} height={40} style={styles.logo} />
+      <Image
+        source={require('@/assets/images/adaptive-icon.png')}
+        style={{ width: 40, height: 40 }}
+        resizeMode="contain"
+      />
       {onTitlePress ? (
         <Pressable
           onPress={onTitlePress}

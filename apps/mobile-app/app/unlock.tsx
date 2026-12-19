@@ -6,7 +6,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState, useEffect, useCallback } from 'react';
-import { StyleSheet, View, KeyboardAvoidingView, Platform, ScrollView, Dimensions, Text } from 'react-native';
+import { StyleSheet, View, KeyboardAvoidingView, Platform, ScrollView, Dimensions, Text, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppUnlockUtility } from '@/utils/AppUnlockUtility';
@@ -16,7 +16,6 @@ import { useColors } from '@/hooks/useColorScheme';
 import { useLogout } from '@/hooks/useLogout';
 import { useTranslation } from '@/hooks/useTranslation';
 
-import Logo from '@/assets/images/logo.svg';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import LoadingIndicator from '@/components/LoadingIndicator';
 import { ThemedText } from '@/components/themed/ThemedText';
@@ -565,7 +564,11 @@ export default function UnlockScreen() : React.ReactNode {
           <View style={styles.mainContent}>
             <View style={styles.headerSection}>
               <View style={styles.logoContainer}>
-                <Logo width={80} height={80} />
+                <Image
+                  source={require('@/assets/images/adaptive-icon.png')}
+                  style={{ width: 96, height: 96 }}
+                  resizeMode="contain"
+                />
                 <Text style={styles.appName}>{t('auth.unlockVault')}</Text>
               </View>
             </View>
